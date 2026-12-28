@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/home/home.css">
 <script type="importmap">{"imports":{"three":"./assets/home/js/three.module.min.js"}}</script>
 <script>document.documentElement.classList.add('js')</script>
-<noscript><style>.hint,.cy-game{display:none}.street{margin-top:40px}.still{display:block!important}.sow,.menu,.pause,.count canvas{display:none}.top nav{display:flex;position:static}.modules{height:auto}.modules-pin{position:static}</style></noscript>
+<noscript><style>.cy-game{display:none}.street{margin-top:40px}.still{display:block!important}.sow,.menu,.pause,.count canvas{display:none}.top nav{display:flex;position:static}.modules{height:auto}.modules-pin{position:static}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -76,8 +76,7 @@
       </div>
     </div>
   </div>
-  <p class="hint" id="town-hint">Tap the buildings to play them.</p>
-  <div class="street" id="street" role="group" aria-labelledby="town-hint"></div>
+  <div class="street" id="street"></div>
 </section>
 
 <section class="bridge" id="timbuktu-bridge">
@@ -118,14 +117,18 @@
   <figure class="cy-film"><video data-auto muted loop playsinline preload="none" poster="assets/home/img/play.jpg" src="assets/home/video/play.mp4" aria-label="Students playing CYTRAC around a table at a school session"></video></figure>
   <figure class="cy-box"><img src="assets/home/img/cytrac-box.jpg" alt="The CYTRAC family cybersecurity board game box. Ages 7+, 2 to 5 players." loading="lazy" width="800" height="790"></figure>
   <div class="cy-game">
+    <div class="dice" aria-hidden="true"><span class="die"></span><span class="die"></span></div>
     <div class="track" id="track" aria-hidden="true"></div>
     <div class="card" id="card" aria-hidden="true"><b>You made an embarrassing post about someone</b><span>Go back 15 steps</span></div>
-    <p class="cy-note"><span>A real card from the box, played out.</span> <button type="button" id="replay">Play it again</button></p>
+    <p class="cy-note"><span>A real card from the box, played out with the Engineer piece.</span> <button type="button" id="replay">Play it again</button></p>
   </div>
 </section>
 
 <section class="ubi" id="ubuntu-bridge-initiative">
-  <div class="ubi-photo open"><img src="assets/home/img/mentorship.jpg" alt="A mentor and three young people talking around a table" loading="lazy" width="1500" height="1125"></div>
+  <div class="ubi-photos">
+    <img class="u1" src="assets/home/img/ubi-powerbank-1.jpg" alt="A smiling Ubuntu Bridge Initiative participant holding a boxed power bank" loading="lazy" width="800" height="1000">
+    <img class="u2" src="assets/home/img/ubi-powerbank-2.jpg" alt="An Ubuntu Bridge Initiative participant in school uniform holding a boxed power bank" loading="lazy" width="768" height="960">
+  </div>
   <div class="ubi-copy">
     <h2>Creating Opportunity Beyond Our Products.</h2>
     <p>Through our relationship with Ubuntu Bridge Initiative, we support wider access to practical learning and opportunity.</p>
@@ -140,7 +143,7 @@
 <section class="people" id="impact">
   <h2>Built With People. Tested in the Real World.</h2>
   <figure class="p1"><div class="open"><video data-auto muted loop playsinline preload="none" poster="assets/home/img/school.jpg" src="assets/home/video/school.mp4" aria-label="Students writing, raising their hands and laughing at a TRAN school session"></video></div><figcaption>A TRAN school session</figcaption></figure>
-  <figure class="p2"><div class="open"><img src="assets/home/img/team.jpg" alt="Five members of the TRAN team at a school event" loading="lazy" width="1400" height="1000"></div><figcaption>The TRAN team</figcaption></figure>
+  <figure class="p2"><div class="open"><video data-auto muted loop playsinline preload="none" poster="assets/home/img/players.jpg" src="assets/home/video/players.mp4" aria-label="Young people laughing over a game of CYTRAC at an outdoor table"></video></div><figcaption>Players trying CYTRAC</figcaption></figure>
   <figure class="p3"><div class="open"><img src="assets/home/img/school-tour.jpg" alt="Students and teachers standing with the TRAN team after a school visit" loading="lazy" width="1800" height="1007"></div><figcaption>Students, teachers and the TRAN team after a school visit</figcaption></figure>
   <a class="btn" href="impact/">See Our Impact</a>
 </section>

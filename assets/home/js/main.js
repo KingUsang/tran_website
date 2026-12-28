@@ -1,3 +1,4 @@
+import { makeTown } from './town.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const css = getComputedStyle(document.documentElement), col = (n) => css.getPropertyValue('--' + n).trim();
 const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -79,36 +80,8 @@ $$('.count').forEach((el) => {
   let px = 0, py = 0; cv.addEventListener('pointermove', (e) => { const b = cv.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top, dx = mx - px, dy = my - py; px = mx; py = my; if (Math.hypot(dx, dy) > 60) return; for (const q of B) if (Math.hypot(q.x - mx, q.y - my) < s * 0.16) { q.vx += dx * 9; q.vy += dy * 9; } calm = 0; });
 });
 
-/* Tap Tap Town: every building is an instrument */
-const K = col('ink'), P = { pink: col('pink'), clay: col('clay'), blue: col('blue'), leaf: col('leaf'), mint: col('mint'), forest: col('forest'), cream: col('cream'), plum: col('plum'), deep: col('deep') };
-const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-const HOUSES = [
-  { n: 'Piano house', w: 190, h: 250, roof: 0, note: 0, d: `<path fill="${P.clay}" d="M0 250V0H190V250Z"/><path fill="${K}" d="M0 0H190V22H0Z"/><circle class="lit" fill="${P.cream}" cx="50" cy="76" r="26"/><circle class="lit" fill="${P.cream}" cx="140" cy="76" r="26"/><path fill="${P.mint}" d="M15 130H175V250H15Z"/>${rep(6, (i) => `<path stroke="${K}" stroke-width="3" d="M${41.7 + i * 26.7} 130V250"/>`)}${[0, 1, 3, 4, 5].map((i) => `<rect fill="${K}" x="${33 + i * 26.7}" y="130" width="17" height="70" rx="3"/>`).join('')}` },
-  { n: 'Talking drum tower', w: 170, h: 370, roof: 0, note: 2, d: `<path fill="${P.blue}" d="M30 370V230H140V370Z"/><path class="lit" fill="${P.cream}" d="M62 370V310a23 23 0 0 1 46 0V370Z"/><path fill="${P.pink}" d="M0 24H170C170 90 118 96 118 129S170 168 170 234H0C0 168 52 162 52 129S0 90 0 24Z"/>${rep(9, (i) => `<path fill="none" stroke="${K}" stroke-width="4" d="M${9 + i * 19} 24Q${68 + i * 4.3} 129 ${9 + i * 19} 234"/>`)}<rect fill="${K}" width="170" height="26" rx="13"/><rect fill="${K}" y="222" width="170" height="26" rx="13"/>` },
-  { n: 'Xylophone steps', w: 270, h: 300, roof: 0.02, note: 4, d: ['leaf', 'mint', 'pink', 'clay', 'cream', 'blue'].map((c, i) => `<path fill="${P[c]}" d="M${i * 45} 300V${i * 30}H${i * 45 + 45}V300Z"/><circle fill="${K}" cx="${i * 45 + 22.5}" cy="${i * 30 + 20}" r="6"/><circle fill="${K}" cx="${i * 45 + 22.5}" cy="278" r="6"/>`).join('') + `<path class="lit" fill="none" d=""/>` },
-  { n: 'Speaker tower', w: 180, h: 450, roof: 0, note: 5, d: `<rect fill="${P.plum}" width="180" height="470" rx="26"/><circle fill="${P.pink}" cx="90" cy="84" r="46"/><circle class="lit" fill="${K}" cx="90" cy="84" r="20"/><circle fill="${P.leaf}" cx="90" cy="236" r="72"/><circle fill="${K}" cx="90" cy="236" r="50"/><circle class="lit" fill="${P.leaf}" cx="90" cy="236" r="20"/><path fill="${P.cream}" d="M56 450V380a34 34 0 0 1 68 0V450Z"/>` },
-  { n: 'Drum hall', w: 270, h: 210, roof: 0, note: 1, d: `<path fill="${P.mint}" d="M0 24H270V210H0Z"/>${rep(9, (i) => `<path fill="${i % 2 ? P.clay : P.forest}" d="M${i * 30} ${i % 2 ? 48 : 186}h30L${i * 30 + 15} ${i % 2 ? 186 : 48}Z"/>`)}<rect fill="${K}" width="270" height="34" rx="17"/><rect fill="${K}" y="184" width="270" height="34" rx="6"/><circle class="lit" fill="${P.pink}" cx="135" cy="118" r="30"/>` },
-  { n: 'Flute tower', w: 100, h: 410, roof: 0, note: 7, d: `<path fill="${P.forest}" d="M0 410V50a50 50 0 0 1 100 0V410Z"/>${rep(6, (i) => `<circle class="lit" fill="${i % 2 ? P.leaf : P.cream}" cx="50" cy="${66 + i * 52}" r="17"/>`)}<path fill="${K}" d="M28 410V390a22 22 0 0 1 44 0V410Z"/>` },
-  { n: 'Bell house', w: 230, h: 320, roof: 0, note: 3, d: `<path fill="${P.pink}" d="M0 320V115a115 115 0 0 1 230 0V320Z"/><path fill="${P.deep}" d="M36 236V115a79 79 0 0 1 158 0V236Z"/><path class="lit" fill="${P.cream}" d="M115 62c36 0 42 36 44 74l18 34H53l18-34c2-38 8-74 44-74Z"/><circle fill="${P.clay}" cx="115" cy="184" r="17"/>${rep(5, (i) => `<rect fill="${P.plum}" x="${8 + i * 45}" y="258" width="34" height="62" rx="17"/>`)}` },
-  { n: 'Tambourine wheel', w: 230, h: 270, roof: 0, note: 6, d: `<path fill="${P.deep}" d="M95 270L107 120H123L135 270Z"/><circle fill="${P.blue}" cx="115" cy="115" r="115"/><circle fill="${P.cream}" class="lit" cx="115" cy="115" r="74"/>${rep(8, (i) => { const a = i * Math.PI / 4 + 0.39; return `<circle fill="${P.leaf}" cx="${115 + Math.cos(a) * 94}" cy="${115 + Math.sin(a) * 94}" r="14"/>`; })}` },
-  { n: 'Tape shop', w: 280, h: 230, roof: 0, note: 2, d: `<rect fill="${P.leaf}" width="280" height="250" rx="22"/><rect fill="${K}" x="26" y="34" width="228" height="96" rx="48"/><circle class="lit" fill="${P.cream}" cx="78" cy="82" r="30"/><circle class="lit" fill="${P.cream}" cx="202" cy="82" r="30"/><path fill="${P.forest}" d="M62 230L84 160H196L218 230Z"/>` },
-];
-const svg = (b) => `<svg viewBox="0 0 ${b.w} ${b.h}" aria-hidden="true">${b.d}</svg>`;
-const street = $('#street'), order = [0, 1, 2, 3, 4, 5, 6, 8, 7];
-street.innerHTML = order.map((i) => `<button type="button" class="house" style="--w:${HOUSES[i].w}" aria-label="Play the ${HOUSES[i].n.toLowerCase()}">${svg(HOUSES[i])}</button>`).join('') + '<span class="ball" aria-hidden="true"></span>';
-$('#mini-town').innerHTML = [1, 0, 3, 6].map((i) => svg(HOUSES[i]).replace('<svg', `<svg style="flex-grow:${HOUSES[i].w}"`)).join('');
-let ac; const SCALE = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25];
-const play = (i) => { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const t = ac.currentTime, f = SCALE[i]; [[1, 0.28, 0.9], [4, 0.08, 0.18], [2, 0.06, 0.5]].forEach(([m, v, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0008, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + 0.05); }); };
-const houses = $$('.house'), hitHouse = (h) => { h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); };
-houses.forEach((h, i) => { h.onclick = () => { play(HOUSES[order[i]].note); hitHouse(h); }; h.addEventListener('animationend', () => h.classList.remove('hit')); });
-{ const ball = $('.ball'); let i = 0, dir = 1, u = 0, a = null, b = null, dur = 0.7;
-  const spot = (k) => { const h = houses[k], o = HOUSES[order[k]]; return { x: h.offsetLeft + h.offsetWidth * (order[k] === 2 ? 0.08 : 0.5), y: h.offsetTop, h, o }; };
-  const list = () => houses.filter((h) => h.offsetWidth).length;
-  const next = () => { const n = list(); if (i >= n) { i = 0; dir = 1; } a = spot(i); if (i + dir >= n || i + dir < 0) dir = -dir; i += dir; b = spot(i); dur = 0.62 + Math.abs(a.y - b.y) / 900; u = 0; };
-  const put = (x, y) => { const r = ball.offsetWidth; ball.style.transform = `translate(${x - r / 2}px,${y - r}px)`; };
-  next(); put(a.x, a.y); addEventListener('resize', () => { next(); put(a.x, a.y); });
-  live(street, (dt) => { u += dt / dur; if (u >= 1) { hitHouse(b.h); put(b.x, b.y); next(); return; } const H = Math.max(60, Math.min(120, innerWidth * 0.07)), top = Math.min(a.y, b.y) - H; const p = Math.sqrt(a.y - top), q = Math.sqrt(b.y - top), s = u * (p + q) - p; put(a.x + (b.x - a.x) * u, top + s * s); });
-}
+const K = col('ink'), rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+makeTown($('#street'), $('#mini-town'), { live, onStill, isStill: () => still, col });
 
 /* bridge picture for the Timbuktu Bridge pit: six arches */
 $('#bridge').innerHTML = `<rect width="400" height="400" fill="${col('clay')}"/><circle cx="286" cy="112" r="44" fill="${col('sun')}"/><path fill="${col('deep')}" d="M0 206Q200 150 400 206V330H0Z"/>${rep(6, (i) => { const x = 16 + i * 63, y = 252 - Math.sin((x + 26) / 400 * Math.PI) * 24; return `<path fill="${col('clay')}" d="M${x} 330V${y}a26 26 0 0 1 52 0V330Z"/>`; })}<path fill="${col('blue')}" d="M0 326H400V400H0Z"/>${rep(6, (i) => `<circle class="walker" r="12" cx="-30" cy="0" fill="${['#fff', col('pink'), col('leaf'), col('sun'), '#fff', col('pink')][i]}"/>`)}`;
@@ -146,16 +119,19 @@ $('#bridge').innerHTML = `<rect width="400" height="400" fill="${col('clay')}"/>
 
 /* CYTRAC: a turn of the real game */
 { const tr = $('#track'), card = $('#card'), bars = { 4: '#1FA24A', 7: '#FFC42E', 12: '#1FA24A', 14: '#FFC42E', 16: '#D8232C' };
-  tr.innerHTML = rep(18, (i) => `<div class="cell" style="--b:${bars[i + 1] || '#EAF7F0'}"><b>${i + 1}</b></div>`) + '<span class="token"></span>';
+  tr.innerHTML = rep(18, (i) => `<div class="cell" style="--b:${bars[i + 1] || '#EAF7F0'}"><b>${i + 1}</b></div>`) + `<span class="token"><svg viewBox="0 0 100 100"><circle cx="50" cy="53" r="47" fill="#9FB3AA"/><circle cx="50" cy="49" r="47" fill="#fff"/><g fill="#F5B32B">${rep(8, (i) => `<rect x="38" y="13" width="10" height="46" rx="2" transform="rotate(${i * 45} 43 36)"/>`)}<circle cx="43" cy="36" r="17"/><path d="M42 66V58a15 15 0 0 1 30 0V66Z" fill="#E39A12"/><circle cx="57" cy="39" r="8.5" fill="#E39A12"/></g><circle cx="43" cy="36" r="6.5" fill="#fff"/><path d="M58 60L74 44" stroke="#6E8599" stroke-width="6" stroke-linecap="round"/><path d="M72 38a7 7 0 1 0 9 9l-6 1-4-4Z" fill="#6E8599"/><text x="50" y="82" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="14.5" fill="#C47A00">Engineer</text></svg></span>`;
   const cells = $$('.cell', tr), tk = $('.token', tr); let run = 0, at = 0;
   const snake = () => { const c = getComputedStyle(tr).gridTemplateColumns.split(' ').length; cells.forEach((e, i) => { const r = Math.floor(i / c); e.style.order = c < 18 && r % 2 ? r * c + (c - 1 - i % c) : i; }); put(at); };
   const pos = (i) => { const c = cells[i], r = tk.offsetWidth; return [c.offsetLeft + c.offsetWidth / 2 - r / 2, c.offsetTop + c.offsetHeight * 0.56 - r / 2]; };
   const put = (i, l = 0) => { const [a, b] = pos(i); tk.style.transform = `translate(${a}px,${b - l}px)`; };
+  const dice = $$('.die'), PIPS = [[], [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
+  const face = (d, n) => { d.innerHTML = rep(9, (i) => `<i${PIPS[n].includes(i) ? ' class="p"' : ''}></i>`); }; face(dice[0], 2); face(dice[1], 4);
+  const roll = async (a, b, ok) => { dice.forEach((d) => { d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll'); }); for (let i = 0; i < 6 && ok(); i++) { dice.forEach((d) => face(d, 1 + Math.floor(Math.random() * 6))); await wait(90); } if (ok()) { face(dice[0], a); face(dice[1], b); } await wait(420); };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const hop = (a, b, ms) => new Promise((done) => { const t0 = performance.now(), A = pos(a), Z = pos(b), h = Math.min(46, cells[0].offsetHeight * 0.6); const f = (t) => { const u = Math.min(1, (t - t0) / ms); tk.style.transform = `translate(${A[0] + (Z[0] - A[0]) * u}px,${A[1] + (Z[1] - A[1]) * u - 4 * h * u * (1 - u)}px)`; u < 1 ? requestAnimationFrame(f) : (at = b, done()); }; requestAnimationFrame(f); });
   const show = (v) => { card.classList.toggle('show', v); card.classList.toggle('hide', !v); };
   const go = async () => { const me = ++run; show(false); at = 0; put(0); if (still) { at = 15; put(15); card.classList.add('show'); return; }
-    await wait(500); for (const n of [4, 5, 6]) { for (let k = 0; k < n; k++) { if (me !== run) return; await hop(at, at + 1, 210); } await wait(420); }
+    await wait(500); for (const [a, b] of [[1, 3], [3, 2], [2, 4]]) { const n = a + b; await roll(a, b, () => me === run); if (me !== run) return; for (let k = 0; k < n; k++) { if (me !== run) return; await hop(at, at + 1, 210); } await wait(420); }
     if (me !== run) return; show(true); await wait(2600); if (me !== run) return; for (let k = 15; k > 0; k--) { if (me !== run) return; await hop(k, k - 1, 120); } await wait(700); if (me === run) show(false); };
   snake(); addEventListener('resize', snake); $('#replay').onclick = go;
   const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); go(); } }, { threshold: 0.6 }); o.observe(tr); onStill.push(() => { if (still) { run++; go(); } });

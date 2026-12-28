@@ -1,5 +1,8 @@
-import { $, $$, col, live, rep, still, isStill, onStill } from './site.js';
+import { $, $$, col, live, rep, still, onStill } from './site.js';
 import { PICTURES, seedPicture } from './pictures.js';
+
+/* phones get the arches as a plain list, so nothing holds the scroll */
+const small = matchMedia('(max-width: 820px)'), flat = () => still || small.matches, mark = () => document.documentElement.classList.toggle('flat', small.matches); mark();
 
 /* the bridge: six arches, one module in each. Scrolling walks a class of students across */
 const walk = $('#modules'), span = $('#span'), pin = $('.walk-pin'), bays = $$('.bay'), group = $('#class');
@@ -13,6 +16,6 @@ const total = () => span.scrollWidth - pin.clientWidth, goal = () => { const b =
 const light = () => { const mid = x + pin.clientWidth * 0.5; let k = 0; bays.forEach((b, i) => { if (b.offsetLeft <= mid) k = i; }); if (k === cur) return; cur = k; bays.forEach((b, i) => { b.classList.toggle('on', i === k); if (i <= k) b.classList.remove('scatter'); }); };
 const step = () => { const u = kids[0].s.clientHeight / 140, gap = pin.clientWidth < 821 ? 62 : 78, base = pin.clientWidth * 0.5 - (kids.length * gap * u) / 2;
   kids.forEach((k) => { const ph = x / (24 * u) + k.i * 1.7, a = Math.sin(ph) * 34 * amp + 9 * (1 - amp); k.legs[0].setAttribute('transform', `rotate(${a} 0 -36)`); k.legs[1].setAttribute('transform', `rotate(${-a} 0 -36)`); k.arm.setAttribute('transform', `rotate(${-a * 0.9} 2 -62)`); k.body.setAttribute('transform', `scale(${dir} 1) translate(0 ${-Math.abs(Math.cos(ph)) * 7 * amp - Math.abs(Math.sin(c * 1.6 + k.i)) * 1.5}) rotate(${Math.sin(ph) * 3 * amp} 0 -40)`); k.s.style.left = base + k.i * gap * u - 5 * u + 'px'; }); };
-const put = () => { span.style.transform = still ? '' : `translateX(${-x}px)`; light(); step(); };
-live(pin, (dt) => { c += dt; const g = goal(), d = (g - x) * Math.min(1, dt * 9); if (Math.abs(d) > 0.05) { x += d; if (Math.abs(d) > 0.6) dir = d > 0 ? 1 : -1; } amp += (Math.min(1, Math.abs(d) / dt / 160) - amp) * Math.min(1, dt * 10); put(); });
-const calm = () => { if (isStill()) { x = 0; span.style.transform = ''; bays.forEach((b) => b.classList.remove('scatter')); } else x = goal(); put(); }; onStill.push(calm); calm(); addEventListener('resize', () => { x = still ? 0 : goal(); put(); });
+const put = () => { span.style.transform = flat() ? '' : `translateX(${-x}px)`; light(); step(); };
+live(pin, (dt) => { if (flat()) return; c += dt; const g = goal(), d = (g - x) * Math.min(1, dt * 9); if (Math.abs(d) > 0.05) { x += d; if (Math.abs(d) > 0.6) dir = d > 0 ? 1 : -1; } amp += (Math.min(1, Math.abs(d) / dt / 160) - amp) * Math.min(1, dt * 10); put(); });
+const calm = () => { if (flat()) { x = 0; span.style.transform = ''; bays.forEach((b) => b.classList.remove('scatter')); } else x = goal(); put(); }; onStill.push(calm); calm(); addEventListener('resize', () => { x = flat() ? 0 : goal(); put(); }); small.addEventListener('change', () => { mark(); calm(); });

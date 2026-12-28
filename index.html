@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Root Access Network | Where Curiosity Sparks Joy</title>
 <meta name="description" content="TRAN creates original animated stories, music, educational games and digital experiences that inspire children and young people to explore, play, create and grow.">
-<meta name="theme-color" content="#64E132">
+<meta name="theme-color" content="#0A3320">
 <link rel="icon" type="image/svg+xml" href="assets/home/img/tran-icon.svg">
 <link rel="preload" href="assets/home/fonts/ojuju-200-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/home/home.css">
-<script type="importmap">{"imports":{"three":"./assets/home/js/three.module.min.js"}}</script>
+<link rel="stylesheet" href="assets/home/front.css">
 <script>document.documentElement.classList.add('js')</script>
-<noscript><style>.cy-game{display:none}.street{margin-top:40px}.still{display:block!important}.sow,.menu,.pause,.count canvas{display:none}.top nav{display:flex;position:static}.modules{height:auto}.modules-pin{position:static}</style></noscript>
+<noscript><style>.menu,.pause{display:none}.top nav{display:flex;position:static}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,127 +32,101 @@
 
 <main id="main">
 
-<section class="hero" id="top">
-  <div class="stage" id="board"><img class="still" src="assets/home/img/board-still.webp" alt="" hidden></div>
-  <div class="hero-copy">
-    <h1><span>Where Curiosity</span> <span>Sparks Joy, and</span> <span>Learning Comes Alive.</span></h1>
+<section class="front" id="top">
+  <div class="front-copy">
+    <h1>Where Curiosity Sparks Joy, and Learning Comes Alive.</h1>
     <p>We create original animated stories, music, educational games and digital experiences that inspire children and young people to explore, play, create and grow.</p>
-    <div class="row"><a class="btn" href="#creations">Explore Our Creations</a><a class="btn line" href="partner-with-us/">Partner With Us</a></div>
-    <ul class="key" aria-label="Our creations">
-      <li><a href="#tap-tap-town"><i style="--c:var(--sun)"></i>Tap Tap Town</a></li>
-      <li><a href="#timbuktu-bridge"><i style="--c:var(--clay)"></i>Timbuktu Bridge</a></li>
-      <li><a href="#cytrac"><i style="--c:var(--blue)"></i>CYTRAC</a></li>
-    </ul>
+    <div class="row"><a class="btn leaf" href="#creations">Explore Our Creations</a><a class="btn line" href="partner-with-us/">Partner With Us</a></div>
   </div>
-  <div class="hero-foot">
-    <button class="sow" type="button" id="sow">Sow a handful of seeds</button>
+  <div class="windows">
+    <a class="win wa" href="#tap-tap-town"><div class="view" id="mini-town"></div><span>Tap Tap Town</span></a>
+    <a class="win wb" href="#cytrac"><div class="view"><video data-auto muted loop playsinline preload="none" poster="assets/home/img/play.jpg" src="assets/home/video/play.mp4" aria-label="Students playing CYTRAC around a table"></video></div><span>CYTRAC</span></a>
+    <a class="win wc" href="#timbuktu-bridge"><div class="view"><img src="assets/home/img/hands-up.jpg" alt=""></div><span>Timbuktu Bridge</span></a>
   </div>
 </section>
 
-<section class="three" id="creations">
+<section class="ways" id="creations">
   <h2>Three Ways We Bring Learning to Life</h2>
-  <p class="intro">From songs and stories to games and practical digital skills, our creations turn curiosity into meaningful experiences.</p>
-  <article class="way w1">
-    <a href="#tap-tap-town" class="pit" style="--c:var(--sun)" tabindex="-1" aria-hidden="true"><div class="mini" id="mini-town"></div></a>
-    <div><h3><a href="#tap-tap-town">Tap Tap Town</a></h3><p>An original children’s musical animation for ages 5+.</p><p class="when">Coming 9 February 2027</p></div>
+  <p class="ways-intro">From songs and stories to games and practical digital skills, our creations turn curiosity into meaningful experiences.</p>
+  <article class="card-way">
+    <div class="shot" id="kids-shot"></div>
+    <h3>Tap Tap Town</h3><p>An original children’s musical animation for ages 5+.</p><p class="when">Coming 9 February 2027</p>
+    <a class="go" href="tap-tap-town/">Visit Tap Tap Town</a>
   </article>
-  <article class="way w2">
-    <a href="#cytrac" class="pit" style="--c:var(--blue)" tabindex="-1" aria-hidden="true"><video data-auto muted loop playsinline preload="none" poster="assets/home/img/table.jpg" src="assets/home/video/table.mp4"></video></a>
-    <div><h3><a href="#cytrac">CYTRAC</a></h3><p>A hands-on cybersecurity board game for families and schools.</p><p class="when">Available for pre-order</p></div>
+  <article class="card-way">
+    <div class="shot"><img src="assets/home/img/cytrac-box.jpg" alt="The CYTRAC family cybersecurity board game box. Ages 7+, 2 to 5 players." loading="lazy" width="800" height="790"></div>
+    <h3>CYTRAC</h3><p>A hands-on cybersecurity board game for families and schools.</p><p class="when">Available for pre-order</p>
+    <a class="go" href="https://www.cytracgames.com/" target="_blank" rel="noopener">Pre-order CYTRAC</a>
   </article>
-  <article class="way w3">
-    <a href="#timbuktu-bridge" class="pit" style="--c:var(--clay)" tabindex="-1" aria-hidden="true"><svg id="bridge" viewBox="0 0 400 400"></svg></a>
-    <div><h3><a href="#timbuktu-bridge">Timbuktu Bridge</a></h3><p>Relevant digital skills for students, in six modules.</p><p class="when">School pilot 17 May 2027</p></div>
+  <article class="card-way">
+    <div class="shot"><img src="assets/home/img/school.jpg" alt="Students writing and laughing in class at a TRAN school session" loading="lazy" width="854" height="480"></div>
+    <h3>Timbuktu Bridge</h3><p>Relevant digital skills for students, in six modules.</p><p class="when">School pilot 17 May 2027</p>
+    <a class="go" href="timbuktu-bridge/">See Timbuktu Bridge</a>
   </article>
 </section>
 
-<section class="town" id="tap-tap-town">
-  <div class="town-head">
+<section class="spot" id="tap-tap-town">
+  <div class="scene" id="street"></div>
+  <div class="spot-copy">
     <h2>A Musical World Where Every Adventure Teaches Something.</h2>
-    <div class="town-side">
-      <p>Tap Tap Town is an original children’s musical animation for ages 5+, bringing digital-life lessons to life through songs, memorable characters and playful stories.</p>
-      <div class="count" data-count="2027-02-09T00:00:00Z" data-colors="pink,clay,blue,leaf,cream" data-done="Launch date reached. Announcement pending.">
-        <p class="count-label">Coming 9 February 2027</p>
-      </div>
-      <a class="btn" style="justify-self:start" href="tap-tap-town/">Visit Tap Tap Town</a>
-    </div>
+    <p>Tap Tap Town is an original children’s musical animation for ages 5+, bringing digital-life lessons to life through songs, memorable characters and playful stories.</p>
+    <div class="count" data-plain data-count="2027-02-09T00:00:00Z" data-done="Launch date reached. Announcement pending."><p class="count-label">Coming 9 February 2027</p></div>
+    <a class="btn" href="tap-tap-town/">Visit Tap Tap Town</a>
   </div>
-  <div class="street" id="street"></div>
 </section>
 
-<section class="bridge" id="timbuktu-bridge">
-  <div class="bridge-head">
+<section class="skills" id="timbuktu-bridge">
+  <div class="skills-copy">
     <h2>Helping Schools Prepare Students for a Digital World That Keeps Changing.</h2>
-    <div class="count" data-count="2027-05-17T00:00:00Z" data-colors="cream,sun,pink,leaf" data-done="Pilot now in progress">
-      <p class="count-label">School pilot begins 17 May 2027</p>
-    </div>
-    <div class="bridge-copy">
-      <p>Timbuktu Bridge helps schools give students the relevant digital skills they need to learn confidently, think critically and create with technology.</p>
-      <a class="btn" href="timbuktu-bridge/#register">Register School Interest</a>
-      <a class="btn line" href="timbuktu-bridge/">See Timbuktu Bridge</a>
-    </div>
+    <p>Timbuktu Bridge helps schools give students the relevant digital skills they need to learn confidently, think critically and create with technology.</p>
+    <div class="row"><a class="btn" href="timbuktu-bridge/#register">Register School Interest</a><a class="btn line" href="timbuktu-bridge/">See Timbuktu Bridge</a></div>
   </div>
-  <div class="modules" id="modules">
-    <div class="modules-pin">
-      <div class="big-pit"><canvas id="morph" role="img" aria-label="A bowl of seeds that rearranges into a picture for each module"></canvas></div>
-      <div class="module-list">
-        <h3>Six modules</h3>
-        <ol>
-          <li><button type="button">Online Safety</button></li>
-          <li><button type="button">Artificial Intelligence</button></li>
-          <li><button type="button">Productivity Tools</button></li>
-          <li><button type="button">Data Processing</button></li>
-          <li><button type="button">Coding &amp; Web Design</button></li>
-          <li><button type="button">Digital Creation</button></li>
-        </ol>
-      </div>
-    </div>
+  <div class="skills-side">
+    <h3>Six modules</h3>
+    <ul class="mods">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v11c0 11-7 18-16 21C15 40 8 33 8 22V11Z"/><path d="M17 23l5 5 9-10"/></svg>Online Safety</li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="5"/><circle cx="24" cy="24" r="5"/><path d="M18 12V5M30 12V5M18 43v-7M30 43v-7M12 18H5M12 30H5M43 18h-7M43 30h-7"/></svg>Artificial Intelligence</li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="22" rx="3"/><path d="M4 39h40M16 17h9M16 23h16"/></svg>Productivity Tools</li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36M12 42V27h6v15M22 42V17h6v25M32 42V7h6v35"/></svg>Data Processing</li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 14L5 24l10 10M33 14l10 10-10 10M27 9l-6 30"/></svg>Coding &amp; Web Design</li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l3-11L32 8l8 8-21 21ZM27 13l8 8"/></svg>Digital Creation</li>
+    </ul>
+    <div class="count" data-plain data-count="2027-05-17T00:00:00Z" data-done="Pilot now in progress"><p class="count-label">School pilot begins 17 May 2027</p></div>
   </div>
 </section>
 
-<section class="cytrac" id="cytrac">
-  <div class="cy-copy">
+<section class="game" id="cytrac">
+  <figure><video data-auto muted loop playsinline preload="none" poster="assets/home/img/table.jpg" src="assets/home/video/table.mp4" aria-label="A CYTRAC board during a school game"></video></figure>
+  <div class="game-copy">
     <h2>Cybersecurity Skills They Can Learn Through Play.</h2>
     <p>CYTRAC is a hands-on cybersecurity board game that turns everyday online-safety decisions into an engaging experience for families and schools.</p>
-    <a class="btn sun" href="https://www.cytracgames.com/" target="_blank" rel="noopener">Pre-order CYTRAC</a>
-  </div>
-  <figure class="cy-film"><video data-auto muted loop playsinline preload="none" poster="assets/home/img/play.jpg" src="assets/home/video/play.mp4" aria-label="Students playing CYTRAC around a table at a school session"></video></figure>
-  <figure class="cy-box"><img src="assets/home/img/cytrac-box.jpg" alt="The CYTRAC family cybersecurity board game box. Ages 7+, 2 to 5 players." loading="lazy" width="800" height="790"></figure>
-  <div class="cy-game">
-    <div class="dice" aria-hidden="true"><span class="die"></span><span class="die"></span></div>
-    <div class="track" id="track" aria-hidden="true"></div>
-    <div class="card" id="card" aria-hidden="true"><b>You made an embarrassing post about someone</b><span>Go back 15 steps</span></div>
-    <p class="cy-note"><span>A real card from the box, played out with the Engineer piece.</span> <button type="button" id="replay">Play it again</button></p>
+    <a class="btn leaf" href="https://www.cytracgames.com/" target="_blank" rel="noopener">Pre-order CYTRAC</a>
   </div>
 </section>
 
-<section class="ubi" id="ubuntu-bridge-initiative">
-  <div class="ubi-photos">
-    <img class="u1" src="assets/home/img/ubi-powerbank-1.jpg" alt="A smiling Ubuntu Bridge Initiative participant holding a boxed power bank" loading="lazy" width="800" height="1000">
-    <img class="u2" src="assets/home/img/ubi-powerbank-2.jpg" alt="An Ubuntu Bridge Initiative participant in school uniform holding a boxed power bank" loading="lazy" width="768" height="960">
-  </div>
-  <div class="ubi-copy">
+<section class="access" id="ubuntu-bridge-initiative">
+  <div class="access-copy">
     <h2>Creating Opportunity Beyond Our Products.</h2>
     <p>Through our relationship with Ubuntu Bridge Initiative, we support wider access to practical learning and opportunity.</p>
     <p>UBI is a separate social-impact organisation, not a TRAN product.</p>
-    <a class="btn plum" href="https://ubuntubridgeinitiatives.org/" target="_blank" rel="noopener">Explore UBI</a>
+    <div class="count" data-plain data-count="2027-01-25T00:00:00Z" data-done="Opening date reached. Announcement pending."><p class="count-label">Cohort 2 application form opens 25 January 2027.</p></div>
+    <a class="btn" href="https://ubuntubridgeinitiatives.org/" target="_blank" rel="noopener">Explore UBI</a>
   </div>
-  <div class="count" data-count="2027-01-25T00:00:00Z" data-colors="plum,pink,cream" data-done="Opening date reached. Announcement pending.">
-    <p class="count-label">Cohort 2 application form opens 25 January 2027.</p>
-  </div>
+  <img src="assets/home/img/ubi-powerbank-1.jpg" alt="A smiling Ubuntu Bridge Initiative participant holding a boxed power bank" loading="lazy" width="800" height="1000">
+  <img src="assets/home/img/ubi-powerbank-2.jpg" alt="An Ubuntu Bridge Initiative participant in school uniform holding a boxed power bank" loading="lazy" width="768" height="960">
 </section>
 
-<section class="people" id="impact">
+<section class="proof" id="impact">
   <h2>Built With People. Tested in the Real World.</h2>
-  <figure class="p1"><div class="open"><video data-auto muted loop playsinline preload="none" poster="assets/home/img/school.jpg" src="assets/home/video/school.mp4" aria-label="Students writing, raising their hands and laughing at a TRAN school session"></video></div><figcaption>A TRAN school session</figcaption></figure>
-  <figure class="p2"><div class="open"><video data-auto muted loop playsinline preload="none" poster="assets/home/img/players.jpg" src="assets/home/video/players.mp4" aria-label="Young people laughing over a game of CYTRAC at an outdoor table"></video></div><figcaption>Players trying CYTRAC</figcaption></figure>
-  <figure class="p3"><div class="open"><img src="assets/home/img/school-tour.jpg" alt="Students and teachers standing with the TRAN team after a school visit" loading="lazy" width="1800" height="1007"></div><figcaption>Students, teachers and the TRAN team after a school visit</figcaption></figure>
   <a class="btn" href="impact/">See Our Impact</a>
+  <figure class="big"><img src="assets/home/img/school-tour.jpg" alt="Students and teachers standing with the TRAN team after a school visit" loading="lazy" width="1800" height="1007"><figcaption>Students, teachers and the TRAN team after a school visit</figcaption></figure>
+  <figure><video data-auto muted loop playsinline preload="none" poster="assets/home/img/players.jpg" src="assets/home/video/players.mp4" aria-label="Young people laughing over a game of CYTRAC at an outdoor table"></video><figcaption>Players trying CYTRAC</figcaption></figure>
+  <figure><video data-auto muted loop playsinline preload="none" poster="assets/home/img/school.jpg" src="assets/home/video/school.mp4" aria-label="Students writing, raising their hands and laughing at a TRAN school session"></video><figcaption>A TRAN school session</figcaption></figure>
 </section>
 
-<section class="more" id="partner">
-  <div class="more-film"><video data-auto muted loop playsinline preload="none" poster="assets/home/img/cheer.jpg" src="assets/home/video/cheer.mp4" aria-label="Children cheering and raising their hands"></video></div>
-  <div class="more-copy"><h2>Let’s Bring Learning to More People.</h2><a class="btn" href="partner-with-us/">Partner With Us</a></div>
+<section class="join" id="partner">
+  <div><h2>Let’s Bring Learning to More People.</h2><a class="btn" href="partner-with-us/">Partner With Us</a></div>
+  <figure><video data-auto muted loop playsinline preload="none" poster="assets/home/img/cheer.jpg" src="assets/home/video/cheer.mp4" aria-label="Children cheering and raising their hands"></video></figure>
 </section>
 </main>
 

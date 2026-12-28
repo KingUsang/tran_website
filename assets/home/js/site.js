@@ -60,8 +60,8 @@ export const fit = (c, x) => { const d = Math.min(devicePixelRatio, 2), s = c.cl
 
 /* countdowns: one seed in the pit for every day left */
 $$('.count').forEach((el) => {
-  const end = Date.parse(el.dataset.count), colors = el.dataset.colors.split(',');
-  const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); el.prepend(cv);
+  const end = Date.parse(el.dataset.count), plain = 'plain' in el.dataset, colors = (el.dataset.colors || '').split(',');
+  const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); if (!plain) el.prepend(cv);
   const days = document.createElement('p'), hms = document.createElement('p'); days.className = 'days'; hms.className = 'hms'; hms.setAttribute('role', 'timer'); el.append(days, hms);
   const n = Math.max(0, Math.floor((end - Date.now()) / 864e5));
   let shown = '';
@@ -72,6 +72,7 @@ $$('.count').forEach((el) => {
     hms.innerHTML = `<span><b>${Math.floor(s / 3600) % 24}</b> hours</span> <span><b>${Math.floor(s / 60) % 60}</b> minutes</span> <span><b>${s % 60}</b> seconds</span>`; return true;
   };
   if (tick()) { const t = setInterval(() => tick() || clearInterval(t), 1000); }
+  if (plain) return;
   const x = cv.getContext('2d'); let s = 0, r = 0, B = [];
   const init = () => { s = fit(cv, x); r = Math.min(s * 0.085, s * 0.5 * Math.sqrt(0.5 / Math.max(n, 1))); B = Array.from({ length: n }, (_, i) => ({ x: s / 2 + (Math.random() - 0.5) * s * 0.5, y: -r - i * r * 0.9, vx: (Math.random() - 0.5) * 60, vy: 0, a: Math.random() * 7, c: colors[i % colors.length] })); };
   const phys = (dt) => {

@@ -18,6 +18,17 @@ $('#year').textContent = new Date().getFullYear();
 { const h = $('h1'); h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); let i = 0;
   $$('span', h).forEach((l) => { l.setAttribute('aria-hidden', 'true'); l.innerHTML = l.textContent.split(' ').map((w) => `<b style="white-space:nowrap;font-weight:inherit">${[...w].map((c) => `<span class="ch" style="--i:${i++};display:inline">${c}</span>`).join('')}</b>`).join(' '); }); }
 
+/* films: one clear play button; the browser's own controls appear once it plays */
+for (const v of $$('.film video')) {
+  const box = document.createElement('div'), b = document.createElement('button'), name = v.closest('figure').querySelector('figcaption')?.textContent || 'the CYTRAC story';
+  box.className = 'screen'; v.before(box); box.append(v); b.className = 'play'; b.type = 'button'; b.setAttribute('aria-label', 'Play film: ' + name);
+  const rest = () => { v.controls = false; b.hidden = false; };
+  const go = () => { const f = document.activeElement === b; v.controls = true; b.hidden = true; if (f) v.focus({ preventScroll: true }); v.play().catch(() => {}); };
+  box.append(b); rest(); b.onclick = go; v.addEventListener('click', (e) => { if (!b.hidden) { e.preventDefault(); go(); } });
+  v.addEventListener('play', () => { for (const o of $$('.film video')) if (o !== v) o.pause(); });
+  v.addEventListener('ended', () => { if (document.fullscreenElement !== v) { v.load(); rest(); } });
+}
+
 /* videos only play while on screen */
 const vids = $$('video[data-auto]'), seen = new Set();
 const vio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); (e.isIntersecting && !still) ? e.target.play().catch(() => {}) : e.target.pause(); }), { rootMargin: '80px' });

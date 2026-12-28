@@ -22,7 +22,7 @@
   <nav id="nav" aria-label="Main">
     <a href="about-us/">About TRAN</a>
     <details class="sub"><summary>Our Creations</summary>
-      <div><a href="#tap-tap-town">Tap Tap Town</a><a href="#cytrac">CYTRAC</a><a href="#timbuktu-bridge">Timbuktu Bridge</a></div>
+      <div><a href="tap-tap-town/">Tap Tap Town</a><a href="#cytrac">CYTRAC</a><a href="timbuktu-bridge/">Timbuktu Bridge</a></div>
     </details>
     <a href="impact/">Our Impact</a>
     <a href="partner-with-us/">Work With Us</a>
@@ -74,6 +74,7 @@
       <div class="count" data-count="2027-02-09T00:00:00Z" data-colors="pink,clay,blue,leaf,cream" data-done="Launch date reached. Announcement pending.">
         <p class="count-label">Coming 9 February 2027</p>
       </div>
+      <a class="btn" style="justify-self:start" href="tap-tap-town/">Visit Tap Tap Town</a>
     </div>
   </div>
   <div class="street" id="street"></div>
@@ -87,7 +88,8 @@
     </div>
     <div class="bridge-copy">
       <p>Timbuktu Bridge helps schools give students the relevant digital skills they need to learn confidently, think critically and create with technology.</p>
-      <a class="btn" href="partner-with-us/?reason=School">Register School Interest</a>
+      <a class="btn" href="timbuktu-bridge/#register">Register School Interest</a>
+      <a class="btn line" href="timbuktu-bridge/">See Timbuktu Bridge</a>
     </div>
   </div>
   <div class="modules" id="modules">
@@ -155,25 +157,25 @@
 </main>
 
 <footer class="foot">
-  <form class="news" id="news" novalidate>
+  <form class="news" id="news" data-form="Thank you. You are on the list." novalidate>
     <h2>Hear when something new is ready</h2>
     <div class="fields">
-      <input type="hidden" name="form_type" value="newsletter">
+      <input type="hidden" name="form_type" value="newsletter"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label for="news-email">Your email address</label>
-      <div class="mail"><input id="news-email" type="email" name="email" autocomplete="email" required aria-describedby="news-msg"><button class="btn leaf" type="submit">Subscribe</button></div>
+      <div class="mail"><input id="news-email" type="email" name="email" autocomplete="email" required aria-describedby="news-msg" data-err="Add an email address like name@example.com."><button class="btn leaf" type="submit">Subscribe</button></div>
       <fieldset><legend>Tell me about</legend>
         <label><input id="n1" type="checkbox" name="interest" value="Tap Tap Town"> Tap Tap Town</label>
         <label><input id="n2" type="checkbox" name="interest" value="CYTRAC"> CYTRAC</label>
         <label><input id="n3" type="checkbox" name="interest" value="Timbuktu Bridge"> Timbuktu Bridge</label>
       </fieldset>
-      <label class="consent"><input id="n4" type="checkbox" name="consent" value="yes" required> I am an adult and I agree to receive emails from TRAN.</label>
-      <p id="news-msg" role="status"></p>
+      <label class="consent"><input id="n4" type="checkbox" name="consent" value="yes" required data-err="Tick the box to say you are an adult and agree."> I am an adult and I agree to receive emails from TRAN.</label>
+      <p id="news-msg" class="form-msg" role="status"></p>
     </div>
   </form>
   <div class="foot-grid">
     <img class="foot-logo" src="assets/home/img/tran-stacked-dark.svg" alt="TRAN, The Root Access Network" width="512" height="512" loading="lazy">
     <nav aria-label="Footer"><a href="about-us/">About TRAN</a><a href="impact/">Our Impact</a><a href="partner-with-us/">Contact</a></nav>
-    <nav aria-label="Our creations"><a href="#tap-tap-town">Tap Tap Town</a><a href="#cytrac">CYTRAC</a><a href="#timbuktu-bridge">Timbuktu Bridge</a></nav>
+    <nav aria-label="Our creations"><a href="tap-tap-town/">Tap Tap Town</a><a href="#cytrac">CYTRAC</a><a href="timbuktu-bridge/">Timbuktu Bridge</a></nav>
     <nav aria-label="Elsewhere"><a href="https://ubuntubridgeinitiatives.org/" target="_blank" rel="noopener">Ubuntu Bridge Initiative (separate organisation)</a><a href="https://www.linkedin.com/company/the-root-access-network-t-r-a-n" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:info@therootaccessnetwork.com">info@therootaccessnetwork.com</a></nav>
   </div>
   <p class="legal">© <span id="year">2026</span> The Root Access Network</p>

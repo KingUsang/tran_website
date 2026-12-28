@@ -35,6 +35,7 @@ section{position:relative;padding:clamp(72px,9vw,150px) var(--gut)}
 .top nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font-size:1.05rem}
 .top nav a:not(.btn),.sub summary{text-decoration:none;padding:10px 0;cursor:pointer}
 .top nav a:not(.btn):hover,.sub summary:hover{text-decoration:underline;text-decoration-thickness:3px}
+.top nav [aria-current]{text-decoration:underline!important;text-decoration-thickness:3px!important}
 .sub{position:relative}.sub summary{list-style:none}.sub summary::-webkit-details-marker{display:none}
 .sub summary::after{content:"";display:inline-block;width:.5em;height:.5em;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-.15em,-.15em);margin-left:.55em}
 .sub div{position:absolute;top:calc(100% + 8px);left:-22px;background:var(--ink);color:var(--mint);border-radius:22px;padding:14px 26px 16px;display:grid;white-space:nowrap}
@@ -167,13 +168,14 @@ h1 .ch{display:inline;font-weight:800}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}legend{padding:0;margin-bottom:4px}
 .fields input[type=checkbox]{width:22px;height:22px;accent-color:var(--leaf);vertical-align:-4px;margin:0 8px 0 0}
 .fields fieldset label,.consent{min-height:40px;display:inline-flex;align-items:center}
-#news-msg:empty{display:none}#news-msg{color:var(--leaf);font-weight:700}#news-msg.bad{color:var(--sun)}
+.form-msg:empty{display:none}.form-msg{font-weight:700}#news-msg{color:var(--leaf)}#news-msg.bad{color:var(--sun)}
+.hp{position:absolute;left:-9999px}
 .foot-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);margin-top:clamp(70px,8vw,130px);align-items:end}
 .foot-logo{grid-column:1/5;width:min(100%,300px);height:auto;margin:-34px 0 -30px -40px}
 .foot nav{display:grid;grid-column:span 2;align-self:center}.foot nav:last-of-type{grid-column:span 4}
 .foot nav a{text-decoration:none;padding:6px 0;overflow-wrap:anywhere}.foot nav a:hover{text-decoration:underline}
 .legal{margin-top:44px;font-size:1rem}
-.pause{position:fixed;left:14px;bottom:14px;z-index:20;width:46px;height:46px;padding:0;background:var(--ink);border:2px solid var(--mint);border-radius:50%;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.pause{position:fixed;left:8px;bottom:10px;z-index:20;width:44px;height:44px;padding:0;background:var(--ink);border:2px solid var(--mint);border-radius:50%;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .pause i{width:14px;height:16px;background:linear-gradient(90deg,var(--mint) 0 34%,#0000 34% 66%,var(--mint) 66%)}
 .still-mode .pause i{background:var(--mint);clip-path:polygon(8% 0,100% 50%,8% 100%)}
 .scrolled .pause,.still-mode .pause,.pause:focus-visible{opacity:1;pointer-events:auto}

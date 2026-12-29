@@ -6,7 +6,7 @@ const kit = { live, onStill, isStill, col };
 makeTown(null, $('#mini-town-2'), kit);
 drawBridge($('#bridge-2'));
 
-/* our story: one seed rolls down a groove from milestone to milestone, opening each pit it reaches */
+/* our story: one seed rolls down a groove from milestone to milestone, passing each small pit on the way */
 { const box = $('#stones'), stones = $$('.stone', box), NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true');
   svg.innerHTML = `<path fill="none" stroke="#E7D3A2" stroke-linecap="round"/><path fill="none" stroke="${col('leaf')}" stroke-linecap="round"/>`; box.prepend(svg);
@@ -17,7 +17,7 @@ drawBridge($('#bridge-2'));
     svg.setAttribute('width', b.width); svg.setAttribute('height', b.height);
     let d = `M${P[0][0]} ${P[0][1]}`; const phone = innerWidth < 821, curve = ([ax, ay], [bx, by]) => { const h = (by - ay) * 0.55; d += `C${ax} ${ay + h} ${bx} ${by - h} ${bx} ${by}`; };
     // on phones the groove swings out to the free edge so it never runs behind the words
-    for (let i = 1; i < P.length; i++) { if (phone) { const t = $('.stone-copy', stones[i - 1]).getBoundingClientRect(), edge = stones[i - 1].classList.contains('l') ? b.width - 14 : 14, a = [edge, t.top - b.top + 6], z = [edge, t.bottom - b.top]; curve(P[i - 1], a); d += `V${z[1]}`; curve(z, P[i]); } else curve(P[i - 1], P[i]); }
+    for (let i = 1; i < P.length; i++) { if (phone) { const t = $('.stone-copy', stones[i - 1]).getBoundingClientRect(), edge = stones[i - 1].classList.contains('l') ? b.width - 14 : 14, a = [edge, t.top - b.top - 8], z = [edge, t.bottom - b.top]; curve(P[i - 1], a); d += `V${z[1]}`; curve(z, P[i]); } else curve(P[i - 1], P[i]); }
     const w = ball.offsetWidth; [groove, trail].forEach((p, i) => { p.setAttribute('d', d); p.setAttribute('stroke-width', w * (i ? 0.42 : 1.15)); });
     L = groove.getTotalLength(); table = Array.from({ length: 301 }, (_, i) => { const p = groove.getPointAtLength(L * i / 300); return [p.y, L * i / 300]; }); at = P.map((p) => p[1]); trail.setAttribute('stroke-dasharray', L);
     draw(goal(), true);

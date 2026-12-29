@@ -1,18 +1,6 @@
-/* The six Timbuktu Bridge modules, each drawn with 96 seeds. Points run from about -0.65 to 0.65. */
-const arc = (cx, cy, r, a, b, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [cx + Math.cos(t) * r, cy + Math.sin(t) * r]; }), pi = Math.PI;
-  const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
-  const SH = [
-    [box(-0.46, -0.08, 0.92, 0.66), [[-0.3, -0.12], ...arc(0, -0.34, 0.3, pi, 2 * pi), [0.3, -0.12]], arc(0, 0.17, 0.075, 0, 2 * pi), [[0, 0.3], [0, 0.4]]],
-    [box(-0.42, -0.42, 0.84, 0.84), ...[-0.24, 0, 0.24].flatMap((p) => [[[p, -0.5], [p, -0.62]], [[p, 0.5], [p, 0.62]], [[-0.5, p], [-0.62, p]], [[0.5, p], [0.62, p]]]), [[-0.27, 0.2], [-0.12, -0.2], [0.03, 0.2]], [[-0.2, 0.07], [-0.04, 0.07]], [[0.21, -0.2], [0.21, 0.2]]],
-    [-0.4, 0, 0.4].flatMap((y) => [[[-0.58, y], [-0.48, y + 0.11], [-0.28, y - 0.13]], [[-0.08, y], [0.58, y]]]),
-    [0.3, 0.56, 0.42, 0.78, 1.04].flatMap((h, i) => [[[-0.6 + i * 0.27, 0.5], [-0.6 + i * 0.27, 0.5 - h]], [[-0.49 + i * 0.27, 0.5], [-0.49 + i * 0.27, 0.5 - h]]]),
-    [[[-0.32, -0.32], [-0.64, 0], [-0.32, 0.32]], [[0.13, -0.46], [-0.13, 0.46]], [[0.32, -0.32], [0.64, 0], [0.32, 0.32]]],
-    [[[-0.5, 0.5], [-0.42, 0.2], [0.28, -0.5], [0.5, -0.28], [-0.2, 0.42], [-0.5, 0.5]], [[-0.42, 0.2], [-0.2, 0.42]], [[0.13, -0.35], [0.35, -0.13]], [[0, 0.56], ...arc(0.16, 0.5, 0.1, pi, 2 * pi, 6), ...arc(0.38, 0.5, 0.12, pi, 0, 6), [0.6, 0.46]]],
-  ];
+/* Pictures drawn with 96 seeds. Points run from about -0.65 to 0.65. */
 const N = 96;
 const sample = (ls) => { const seg = []; let L = 0; ls.forEach((l) => l.slice(1).forEach((p, i) => { const d = Math.hypot(p[0] - l[i][0], p[1] - l[i][1]); if (d) { seg.push([l[i], p, d, L]); L += d; } })); return Array.from({ length: N }, (_, k) => { const t = (k + 0.5) / N * L, s = seg.find((e) => t <= e[3] + e[2]) || seg.at(-1), u = (t - s[3]) / s[2]; return [s[0][0] + (s[1][0] - s[0][0]) * u, s[0][1] + (s[1][1] - s[0][1]) * u]; }); };
-export const PICTURES = SH.map(sample);
-
 /* the six ways to work with TRAN, drawn the same way */
 const pi2 = Math.PI, ring = (cx, cy, r) => Array.from({ length: 21 }, (_, i) => [cx + Math.cos(i / 20 * 2 * pi2) * r, cy + Math.sin(i / 20 * 2 * pi2) * r]);
 export const WAYS = {

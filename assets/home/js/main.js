@@ -2,7 +2,8 @@ import { $, col, live, isStill, onStill } from './site.js';
 import { makeTown, townKit } from './town.js';
 
 /* the cartoon street, and the three children looking out of the hero window */
-makeTown($('#street'), $('#mini-town'), { live, onStill, isStill, col });
+const TOWN_MOVES = false; // paused while we check phone speed; set to true to bring the movement back
+makeTown($('#street'), $('#mini-town'), TOWN_MOVES ? { live, onStill, isStill, col } : { live() {}, onStill: [], isStill: () => false, col });
 { const w = $('#mini-town'), s = $('svg', w); s.setAttribute('aria-hidden', 'true'); s.setAttribute('preserveAspectRatio', 'xMidYMid slice');
   // keep all three faces in view whatever the window's shape
   const frame = () => { const h = Math.min(420, 620 * w.clientHeight / w.clientWidth); s.setAttribute('viewBox', `10 ${h > 330 ? 205 : 232} 620 ${h}`); };

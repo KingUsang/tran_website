@@ -79,7 +79,7 @@ export function makeTown(big, mini, { live, onStill, isStill, col, night }) {
     const pals = crew(mini), minis = troupe(mini);
     const pal = (c) => { pals.forEach((b) => { face(b, Math.sin(c * 0.9), Math.cos(c * 0.6) * 0.5, blink(c, b.i), 0.35); T(b.g, `translate(95 0) ${hop(c, b.i, 0.018)} translate(-95 0)`); });
       minis.forEach((k) => { const o = dance(c, k.i); if (k.i === 2) o.r = 162 + Math.sin(c * 7) * 10; act(k, o); }); };
-    pal(1); live(mini, (dt, c) => pal(c));
+    pal(1.45); live(mini, (dt, c) => pal(c));
   }
   if (!big) return;
   const one = (s) => big.querySelector(s), town = crew(big), kids = troupe(big);
@@ -115,7 +115,7 @@ export function makeTown(big, mini, { live, onStill, isStill, col, night }) {
   };
   const poster = () => draw(8.05, 8.02);
   let t = 0, clock = 0;
-  draw(0.8, 1); if (isStill()) poster();
+  draw(0.8, 1.45); if (isStill()) poster();
   live(big, (dt) => { t = (t + dt) % LOOP; clock += dt; draw(t, clock); });
   onStill.push(() => { if (isStill()) poster(); });
 }

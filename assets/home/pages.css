@@ -19,11 +19,13 @@
 .stones{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:clamp(44px,5vw,90px);grid-column:1/13}
 .stones>svg{position:absolute;left:0;top:0;overflow:visible;max-width:none}
 .stone{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);align-items:center;position:relative}
-.stone .pit{width:clamp(28px,2.6vw,44px);grid-row:1;grid-column:1/6;justify-self:end;background:var(--deep);z-index:1}.stone.r .pit{grid-column:8/13;justify-self:start}
+.stone .pit{width:clamp(24px,2.1vw,34px);grid-row:1;grid-column:1/6;justify-self:end;background:var(--deep);z-index:1}.stone.r .pit{grid-column:8/13;justify-self:start}
+/* the two ends of the line: a filled start and an open ring where the ball lands */
+.stone .pit::after{content:none}.stone:first-of-type .pit,.stone:last-of-type .pit{box-shadow:0 0 0 clamp(9px,.85vw,14px) var(--deep)}.stone:first-of-type .pit{background:var(--leaf)}.stone:last-of-type .pit{background:var(--cream)}
 .stone .when{font-weight:700;font-size:clamp(1.1rem,1.4vw,1.5rem)}
 .stone-copy{grid-row:1;grid-column:7/13;display:grid;gap:12px;justify-items:start;z-index:1}.stone.r .stone-copy{grid-column:2/7}
 .stone-copy h3{font-size:clamp(1.9rem,3.3vw,3.5rem)}.stone-copy .btn{margin-top:10px}
-.runner{position:absolute;left:0;top:0;width:clamp(28px,2.6vw,44px);aspect-ratio:1;z-index:0;will-change:transform}
+.runner{position:absolute;left:0;top:0;width:clamp(24px,2.1vw,34px);aspect-ratio:1;pointer-events:none;z-index:2;will-change:transform}
 .founder{background:var(--forest);color:#fff;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);align-items:center;padding-block:clamp(40px,4vw,72px)}
 .founder .film{grid-column:1/6;justify-self:center}.founder .film video{width:auto;height:clamp(400px,calc(100svh - 150px),720px);aspect-ratio:9/16;object-fit:cover}.founder>div{grid-column:6/13}.founder h2{font-size:clamp(2.7rem,7.4vw,8.4rem)}.founder p{margin-top:20px;font-size:1.15em;font-weight:700}
 .aims{padding:0;display:grid;grid-template-columns:7fr 5fr;background:var(--leaf)}
@@ -129,8 +131,8 @@
  .a-hero,.founder,.classroom,.played,.outcomes,.w-hero,.ask,.premiere,.tapstop,.b-hero,.b-mods,.t-head,.facts,.i-hero{display:flex;flex-direction:column;align-items:stretch}
  .a-hero p{padding-bottom:0}.a-film{margin-left:-0px;margin-top:14px}
  .w-hero>p{align-self:auto}
- .stone{display:flex;flex-direction:column;align-items:flex-start;gap:42px}.stone .pit{width:24px}.stone.r .pit{align-self:flex-end}.stone.r .stone-copy{padding-left:15%}.stone.l .stone-copy{padding-right:15%}.runner{width:24px}
- .stones{gap:84px}
+ .stone{grid-template-columns:36px 1fr;gap:11px;align-items:start}.stone .pit,.stone.r .pit{width:20px;grid-column:1;justify-self:center;margin-top:4px}.stone .stone-copy,.stone.r .stone-copy{grid-column:2}.runner{width:20px}
+ .stones{gap:52px}
  .founder{padding-block:40px 60px}.founder .film{align-self:flex-start}.founder .film video{height:min(120vw,calc(100svh - 130px))}.founder h2,.crew h2{font-size:clamp(2.7rem,12vw,5.4rem)}.story{display:block;padding-bottom:60px}.stones{margin-top:40px}.story-head{display:block;margin:0}.story-lead{margin-top:18px}.head-row{display:grid;grid-template-columns:1fr;gap:16px}.head-row>*{grid-column:1!important}
  .aims{grid-template-columns:1fr}
  .make a{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-block:34px;padding-right:38vw}.make i{width:46vw;right:-12vw}
@@ -151,3 +153,4 @@
 }
 @media(max-width:560px){.form{grid-template-columns:1fr}.t-hero .street{height:102vw}.i-stat{gap:14px}}
 @media(min-width:821px){.pl-copy{margin-top:calc(var(--sec)*-1)}}
+@media(max-width:360px){.stone-copy .btn{padding-inline:20px}}

@@ -16,9 +16,9 @@ drawBridge($('#bridge-2'));
     const b = box.getBoundingClientRect(), P = stones.map((s) => { const r = $('.pit', s).getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]; });
     svg.setAttribute('width', b.width); svg.setAttribute('height', b.height);
     let d = `M${P[0][0]} ${P[0][1]}`; const phone = innerWidth < 821, curve = ([ax, ay], [bx, by]) => { const h = (by - ay) * 0.55; d += `C${ax} ${ay + h} ${bx} ${by - h} ${bx} ${by}`; };
-    // on phones the groove swings out to the free edge so it never runs behind the words
-    for (let i = 1; i < P.length; i++) { if (phone) { const t = $('.stone-copy', stones[i - 1]).getBoundingClientRect(), edge = stones[i - 1].classList.contains('l') ? b.width - 14 : 14, a = [edge, t.top - b.top - 8], z = [edge, t.bottom - b.top]; curve(P[i - 1], a); d += `V${z[1]}`; curve(z, P[i]); } else curve(P[i - 1], P[i]); }
-    const w = ball.offsetWidth; [groove, trail].forEach((p, i) => { p.setAttribute('d', d); p.setAttribute('stroke-width', w * (i ? 0.42 : 1.15)); });
+    // on phones the line runs down the left with a gentle sway, so every dot sits beside its date
+    for (let i = 1; i < P.length; i++) { if (phone) { const [ax, ay] = P[i - 1], [bx, by] = P[i], h = (by - ay) / 3, k = i % 2 ? 17 : -17; d += `C${ax + k} ${ay + h} ${bx + k} ${by - h} ${bx} ${by}`; } else curve(P[i - 1], P[i]); }
+    const w = ball.offsetWidth; [groove, trail].forEach((p, i) => { p.setAttribute('d', d); p.setAttribute('stroke-width', w * (i ? 0.34 : 0.8)); });
     L = groove.getTotalLength(); table = Array.from({ length: 301 }, (_, i) => { const p = groove.getPointAtLength(L * i / 300); return [p.y, L * i / 300]; }); at = P.map((p) => p[1]); trail.setAttribute('stroke-dasharray', L);
     draw(goal(), true);
   };

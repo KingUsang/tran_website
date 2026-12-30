@@ -114,7 +114,7 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}le
 .pause i{width:14px;height:16px;background:linear-gradient(90deg,var(--mint) 0 34%,#0000 34% 66%,var(--mint) 66%)}
 .still-mode .pause i{background:var(--mint);clip-path:polygon(8% 0,100% 50%,8% 100%)}
 .scrolled .pause,.still-mode .pause,.pause:focus-visible{opacity:1;pointer-events:auto}
-.legal{padding-left:52px}
+@media(min-width:821px){.legal{padding-left:52px}}
 .still-mode *{animation:none!important}
 
 @media(max-width:1020px){

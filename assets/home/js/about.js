@@ -1,10 +1,4 @@
 import { $, $$, col, live, seed, still, isStill, onStill } from './site.js';
-import { makeTown } from './town.js';
-import { drawBridge } from './bridge-picture.js';
-
-const kit = { live, onStill, isStill, col };
-makeTown(null, $('#mini-town-2'), kit);
-drawBridge($('#bridge-2'));
 
 /* our story: one seed rolls down a groove from milestone to milestone, passing each small pit on the way */
 { const box = $('#stones'), stones = $$('.stone', box), NS = 'http://www.w3.org/2000/svg';

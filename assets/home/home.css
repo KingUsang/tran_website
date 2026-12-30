@@ -1,10 +1,10 @@
-@font-face{font-family:Gabarito;src:url(fonts/gabarito-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2026}
-@font-face{font-family:Gabarito;src:url(fonts/gabarito-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Bricolage;src:url(fonts/bricolage-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;size-adjust:93%;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2026}
+@font-face{font-family:Bricolage;src:url(fonts/bricolage-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;size-adjust:93%;unicode-range:U+0100-02FF,U+1E00-1EFF}
 @font-face{font-family:Andika;src:url(fonts/andika-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Andika;src:url(fonts/andika-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--sec:clamp(56px,6vw,112px);--pale:#E6F3EA;--leaf:#8ED59A;--mid:#39B030;--forest:#039C41;--ink:#07120D;--mint:#F4FFF8;--deep:#0A3320;
 --sun:#FFC42E;--clay:#FF6B3D;--blue:#0E4FB5;--pink:#FF7FA6;--lilac:#DCCBFF;--plum:#3B1C78;--cream:#FFF3D6;
---gut:clamp(18px,4vw,64px);--disp:Gabarito,Verdana,sans-serif;--gap:clamp(18px,2.4vw,36px)}
+--gut:clamp(18px,4vw,64px);--disp:Bricolage,Verdana,sans-serif;--gap:clamp(18px,2.4vw,36px)}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--mint);color:var(--ink);font:400 clamp(1.05rem,.98rem + .3vw,1.25rem)/1.55 Andika,Verdana,sans-serif;overflow-x:clip}
@@ -85,7 +85,7 @@ h1 .ch{display:inline;font-weight:700}
 
 /* plain countdown */
 .count[data-plain]{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:end;border-top:3px solid;padding-top:14px;width:100%}
-.count[data-plain] .count-label{flex:1 0 100%}
+.count[data-plain] .count-label{flex:1 0 100%;max-width:none}
 .count[data-plain] .days{font-size:clamp(2.6rem,3.8vw,4rem)}.count[data-plain] .hms{align-self:end;margin:0}
 .count[data-plain].done .days{font-size:1.5rem}
 

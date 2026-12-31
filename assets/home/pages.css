@@ -22,7 +22,6 @@
 .stone .pit{width:clamp(24px,2.1vw,34px);grid-row:1;grid-column:1/6;justify-self:end;background:var(--deep);z-index:1}.stone.r .pit{grid-column:8/13;justify-self:start}
 /* the two ends of the line: a filled start and an open ring where the ball lands */
 .stone .pit::after{content:none}.stone:first-of-type .pit,.stone:last-of-type .pit{box-shadow:0 0 0 clamp(9px,.85vw,14px) var(--deep)}.stone:first-of-type .pit{background:var(--leaf)}.stone:last-of-type .pit{background:var(--cream)}
-.player{border:0;padding:0;margin:auto;background:none;width:min(92vw,calc((100dvh - 110px)*.5625));max-width:none;max-height:none;overflow:visible}.player::backdrop{background:#07120de6}.player video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:24px;background:var(--ink)}.player .btn{display:flex;margin:14px auto 0}
 .stone .when{font-weight:700;font-size:clamp(1.1rem,1.4vw,1.5rem)}
 .stone-copy{grid-row:1;grid-column:7/13;display:grid;gap:12px;justify-items:start;z-index:1}.stone.r .stone-copy{grid-column:2/7}
 .stone-copy h3{font-size:clamp(1.9rem,3.3vw,3.5rem)}.stone-copy .btn{margin-top:10px}

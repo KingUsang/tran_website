@@ -21,10 +21,3 @@ import { $, $$, col, live, seed, still, isStill, onStill } from './site.js';
   build(); new ResizeObserver(build).observe(box); document.fonts?.ready.then(build);
   live(box, (dt) => { const g = goal(), d = g - cur; if (Math.abs(d) > 0.4) draw(cur + d * Math.min(1, dt * 7)); }); onStill.push(() => draw(goal()));
 }
-
-/* the CYTRAC film stays hidden until someone asks for it; without JavaScript the link opens the file itself */
-{ const box = $('#cytrac-player'), film = $('video', box);
-  $('#watch-cytrac').addEventListener('click', (e) => { if (!box.showModal) return; e.preventDefault(); box.showModal(); film.play().catch(() => {}); });
-  $('button', box).addEventListener('click', () => box.close());
-  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
-  box.addEventListener('close', () => film.pause()); }

@@ -60,27 +60,28 @@
 
 <footer class="foot">
   <form class="news" id="news" data-form="Thank you. You are on the list." novalidate>
-    <h2>Hear when something new is ready</h2>
+    <h2>Don’t miss what we’re building next</h2>
     <div class="fields">
       <input type="hidden" name="form_type" value="newsletter"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label for="news-email">Your email address</label>
-      <div class="mail"><input id="news-email" type="email" name="email" autocomplete="email" required aria-describedby="news-msg" data-err="Add an email address like name@example.com."><button class="btn leaf" type="submit">Subscribe</button></div>
+      <div class="mail"><input id="news-email" type="email" name="email" autocomplete="email" required aria-describedby="news-msg" data-err="Add an email address like name@example.com."><button class="btn leaf" type="submit">Join</button></div>
       <fieldset><legend>Tell me about</legend>
         <label><input id="n1" type="checkbox" name="interest" value="Tap Tap Town"> Tap Tap Town</label>
         <label><input id="n2" type="checkbox" name="interest" value="CYTRAC"> CYTRAC</label>
         <label><input id="n3" type="checkbox" name="interest" value="Timbuktu Bridge"> Timbuktu Bridge</label>
       </fieldset>
-      <label class="consent"><input id="n4" type="checkbox" name="consent" value="yes" required data-err="Tick the box to say you are an adult and agree."> I am an adult and I agree to receive emails from TRAN.</label>
+      <label class="consent"><input id="n4" type="checkbox" name="consent" value="yes" required data-err="Tick the box to say you are an adult and agree."> I am an adult and I agree to receive emails from The Root Access Network.</label>
       <p id="news-msg" class="form-msg" role="status"></p>
     </div>
   </form>
   <div class="foot-grid">
     <img class="foot-logo" src="../assets/home/img/tran-stacked-dark.svg" alt="TRAN, The Root Access Network" width="512" height="512" loading="lazy">
-    <nav aria-label="Footer"><a href="../about-us/">About TRAN</a><a href="../impact/">Our Impact</a><a href="../partner-with-us/">Contact</a></nav>
-    <nav aria-label="Our creations"><a href="../tap-tap-town/">Tap Tap Town</a><a href="https://www.cytracgames.com/" target="_blank" rel="noopener">CYTRAC</a><a href="../timbuktu-bridge/">Timbuktu Bridge</a></nav>
-    <nav aria-label="Elsewhere"><a href="https://ubuntubridgeinitiatives.org/" target="_blank" rel="noopener">Ubuntu Bridge Initiative (separate organisation)</a><a href="https://www.instagram.com/therootaccessnetwork" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheRootAccessNetwork" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/company/the-root-access-network-t-r-a-n" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:info@therootaccessnetwork.com">info@therootaccessnetwork.com</a></nav>
+    <nav aria-labelledby="f1"><h3 id="f1">Company</h3><a href="../about-us/">About TRAN</a><a href="../impact/">Our Impact</a><a href="../partner-with-us/">Contact</a></nav>
+    <nav aria-labelledby="f2"><h3 id="f2">Our Creations</h3><a href="../tap-tap-town/">Tap Tap Town</a><a href="https://www.cytracgames.com/" target="_blank" rel="noopener">CYTRAC</a><a href="../timbuktu-bridge/">Timbuktu Bridge</a></nav>
+    <nav aria-labelledby="f3"><h3 id="f3">Follow Us</h3><a href="https://www.instagram.com/therootaccessnetwork" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheRootAccessNetwork" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/company/the-root-access-network-t-r-a-n" target="_blank" rel="noopener">LinkedIn</a></nav>
+    <nav aria-labelledby="f4"><h3 id="f4">Social Impact</h3><a href="https://ubuntubridgeinitiatives.org/" target="_blank" rel="noopener">Ubuntu Bridge Initiative</a></nav>
   </div>
-  <p class="legal">© <span id="year">2026</span> The Root Access Network</p>
+  <p class="legal"><span>© <span id="year">2026</span> The Root Access Network</span><a href="mailto:info@therootaccessnetwork.com">info@therootaccessnetwork.com</a></p>
 </footer>
 <button class="pause" id="pause" type="button" aria-label="Pause motion"><i></i></button>
 <script type="module" src="../assets/home/js/work.js"></script>

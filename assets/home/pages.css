@@ -39,7 +39,7 @@
 .crew b{font:700 clamp(1.3rem,1.9vw,2rem)/1.05 var(--disp);margin-top:16px}.crew li:nth-child(1) b{font-size:clamp(1.8rem,3.4vw,3.6rem)}
 .crew span{margin-top:4px}.crew em{font-style:normal;text-decoration:underline;font-size:1rem;padding:8px 0}
 .facts{background:var(--sun);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);align-items:start}
-.facts{align-items:center;row-gap:clamp(28px,3vw,52px)}.facts h2{grid-column:1/9;grid-row:1}.facts dl{grid-column:1/13;margin:0;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(26px,2.6vw,44px) var(--gap)}.facts dl div{grid-column:span 4;padding-top:14px;border-top:3px solid var(--ink);display:grid;gap:6px;align-content:start}.facts dl div:nth-child(-n+3){grid-column:span 3}.facts dl div:nth-child(2){grid-column:span 2}
+.facts{align-items:center;row-gap:clamp(28px,3vw,52px)}.facts h2{grid-column:1/9;grid-row:1}.facts dl{grid-column:1/13;margin:0;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(26px,2.6vw,44px) var(--gap)}.facts dl div{grid-column:span 3;padding-top:14px;border-top:3px solid var(--ink);display:grid;gap:6px;align-content:start}
 .facts dd{margin:0;font-weight:700;overflow-wrap:anywhere}.facts dd{font-size:clamp(1rem,1.4vw,1.4rem);line-height:1.35}.facts .btn{grid-column:9/13;grid-row:1;justify-self:end}
 
 /* ---------- Impact */

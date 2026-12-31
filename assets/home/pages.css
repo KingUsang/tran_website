@@ -39,7 +39,8 @@
 
 /* ---------- Impact */
 .i-hero{background:var(--pink);padding-block:clamp(40px,5vw,88px);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(22px,2.4vw,38px) var(--gap);align-content:start;overflow:clip}
-.i-hero h1{grid-column:1/13}.i-intro{grid-column:1/6}
+.i-hero{align-items:end}.i-hero h1{grid-column:1/13}.i-intro{grid-column:1/9}
+@media(min-width:821px){.i-hero h1{grid-column:1/10;grid-row:1;font-size:clamp(2.6rem,5.5vw,7rem)}.i-intro{grid-column:9/13;grid-row:1;padding-bottom:.4em}}
 .i-stat{grid-column:7/13;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
 .i-stat b,.c-num b,.o-key dd{font:700 clamp(3.4rem,6.6vw,7rem)/.8 var(--disp);letter-spacing:-.02em}
 .classroom{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:center;padding-block:0;overflow:clip}

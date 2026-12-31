@@ -46,7 +46,7 @@
 .c-copy{display:grid;gap:22px;padding-block:var(--sec)}.classroom figure,.played figure{margin:0}.classroom h2,.outcomes h2,.voices h2{font-size:clamp(2.2rem,4.2vw,4.8rem)}
 .c1{margin-right:calc(var(--gut)*-1)!important;align-self:stretch}.c1 video{width:100%;height:100%;min-height:clamp(400px,calc(100svh - 110px),680px);object-fit:cover;object-position:62% 50%;border-radius:clamp(60px,12vw,200px) 0 0 0}
 .c-num b,.i-stat b{flex:none}.c-num{display:flex;align-items:center;gap:18px;font-weight:700}
-.played{background:var(--blue);color:#fff;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(32px,4vw,64px) var(--gap);align-items:center;padding-bottom:0;overflow:clip}
+.played{background:var(--deep);color:#fff;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(32px,4vw,64px) var(--gap);align-items:center;padding-bottom:0;overflow:clip}
 .played video{width:100%;object-fit:cover}.pl-film{grid-column:8/13;grid-row:1;margin:calc(var(--sec)*-1) calc(var(--gut)*-1) 0 0!important;align-self:stretch}.pl-film video{height:clamp(400px,calc(100svh - 110px),680px);object-position:50% 25%;border-radius:0 0 0 clamp(60px,12vw,200px)}
 .pl-copy{grid-column:1/8;display:grid;gap:24px;justify-items:start}
 .outcomes{background:var(--lilac);color:var(--plum);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,2.6vw,40px) var(--gap);align-items:end}

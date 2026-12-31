@@ -1,9 +1,10 @@
 /* Pictures drawn with 96 seeds. Points run from about -0.65 to 0.65. */
 const N = 96;
 const sample = (ls) => { const seg = []; let L = 0; ls.forEach((l) => l.slice(1).forEach((p, i) => { const d = Math.hypot(p[0] - l[i][0], p[1] - l[i][1]); if (d) { seg.push([l[i], p, d, L]); L += d; } })); return Array.from({ length: N }, (_, k) => { const t = (k + 0.5) / N * L, s = seg.find((e) => t <= e[3] + e[2]) || seg.at(-1), u = (t - s[3]) / s[2]; return [s[0][0] + (s[1][0] - s[0][0]) * u, s[0][1] + (s[1][1] - s[0][1]) * u]; }); };
-/* the six ways to work with TRAN, drawn the same way */
+/* the six ways to partner with TRAN, drawn the same way */
 const pi2 = Math.PI, ring = (cx, cy, r) => Array.from({ length: 21 }, (_, i) => [cx + Math.cos(i / 20 * 2 * pi2) * r, cy + Math.sin(i / 20 * 2 * pi2) * r]);
 export const WAYS = {
+  cytrac: [[[0, -0.56], [0.5, -0.29], [0.5, 0.27], [0, 0.54], [-0.5, 0.27], [-0.5, -0.29], [0, -0.56]], [[-0.5, -0.29], [0, -0.02], [0.5, -0.29]], [[0, -0.02], [0, 0.54]], ring(0, -0.29, 0.045), ring(-0.34, 0.03, 0.045), ring(-0.16, 0.26, 0.045), ring(0.25, 0.13, 0.045)],
   school: [[[-0.62, -0.12], [0, -0.42], [0.62, -0.12], [0, 0.16], [-0.62, -0.12]], [[-0.36, 0.04], [-0.36, 0.34], [0, 0.48], [0.36, 0.34], [0.36, 0.04]], [[0.62, -0.12], [0.62, 0.34]]],
   town: [ring(-0.32, 0.36, 0.15), ring(0.34, 0.24, 0.15), [[-0.17, 0.34], [-0.17, -0.42], [0.49, -0.54], [0.49, 0.22]], [[-0.17, -0.24], [0.49, -0.36]]],
   shirt: [[[-0.2, -0.48], [-0.6, -0.26], [-0.46, 0], [-0.3, -0.08], [-0.3, 0.52], [0.3, 0.52], [0.3, -0.08], [0.46, 0], [0.6, -0.26], [0.2, -0.48], [0.1, -0.36], [-0.1, -0.36], [-0.2, -0.48]], ring(0, 0.1, 0.13)],

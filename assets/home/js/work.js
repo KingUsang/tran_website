@@ -3,8 +3,8 @@ import { WAYS, seedPicture } from './pictures.js';
 
 /* the tray: six pits, one for each kind of conversation. Choosing one sows a seed in it and fills in the form */
 const tray = $('#tray'), cups = $$('.cup'), reason = $('#q-reason'), product = $('#q-product');
-const PAL = { school: ['cream', 'sun', 'cream', 'clay'], town: ['sun', 'pink', 'sun', 'cream'], shirt: ['pink', 'pink', 'cream', 'lilac'], partner: ['leaf', 'cream', 'leaf', 'sun'], general: ['lilac', 'cream', 'lilac', 'pink'] };
-cups.forEach((c) => { $('.well', c).innerHTML = c.dataset.way === 'cytrac' ? '<img src="../assets/home/img/cytrac-box.jpg" alt="" width="800" height="790">' : seedPicture(WAYS[c.dataset.way], PAL[c.dataset.way].map(col)); c.classList.add('scatter'); });
+const PAL = { cytrac: ['sun', 'leaf', 'cream', 'leaf'], school: ['cream', 'sun', 'cream', 'clay'], town: ['sun', 'pink', 'sun', 'cream'], shirt: ['pink', 'pink', 'cream', 'lilac'], partner: ['leaf', 'cream', 'leaf', 'sun'], general: ['lilac', 'cream', 'lilac', 'pink'] };
+cups.forEach((c) => { $('.well', c).innerHTML = seedPicture(WAYS[c.dataset.way], PAL[c.dataset.way].map(col)); c.classList.add('scatter'); });
 const see = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('scatter'); see.unobserve(e.target); } }), { threshold: 0.45 }); cups.forEach((c) => see.observe(c));
 
 const ball = document.createElement('canvas'); ball.className = 'tossed'; ball.width = ball.height = 96; ball.hidden = true; ball.getContext('2d').drawImage(seed('sun'), 0, 0); tray.append(ball);

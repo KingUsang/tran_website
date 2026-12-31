@@ -16,6 +16,9 @@ main img,main video{width:100%;object-fit:cover}
 .js:not(.still-mode) .window{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 
+/* one heading over the three creations */
+.three{background:var(--pale);text-align:center;padding-bottom:0}.three+.spot{padding-top:clamp(32px,3.6vw,60px)}
+
 /* Tap Tap Town */
 .spot{background:var(--pale);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}
 .scene{align-self:stretch;min-height:clamp(380px,38vw,620px);background:var(--sun);clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%);margin-left:calc(var(--gut)*-1)}.scene svg{width:100%;height:100%}
@@ -38,7 +41,7 @@ main img,main video{width:100%;object-fit:cover}
  .front,.spot,.skills,.game{grid-template-columns:minmax(0,1fr)}
  .front{min-height:0;padding-block:28px 32px}.front h1{font-size:clamp(2.2rem,10vw,4.2rem)}
  .window{width:calc(100% + 2*var(--gut));max-width:680px;min-width:0;margin:0 calc(var(--gut)*-1) -32px;justify-self:center}
- .spot{padding-bottom:0}.scene{order:2;margin-inline:calc(var(--gut)*-1);min-height:0;height:74vw;clip-path:none}
+ .three+.spot{padding-top:28px}.scene{margin-inline:calc(var(--gut)*-1);min-height:0;height:74vw;clip-path:none}
  .game figure{margin-right:calc(var(--gut)*-1)}.game figure{min-height:0;height:66vw}.game video{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--slant)),0 100%)}.game-copy{padding-top:0}
  .access{grid-template-columns:1fr 1fr}.access-copy{grid-column:1/3;padding:0 0 12px}
 }

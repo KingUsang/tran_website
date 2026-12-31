@@ -30,7 +30,7 @@ main img,main video{width:100%;object-fit:cover}
 
 /* Tap Tap Town */
 .spot{background:var(--pale);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}
-.scene{align-self:stretch;min-height:clamp(380px,38vw,620px);background:var(--sun);clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%);margin-left:calc(var(--gut)*-1)}.scene svg{width:100%;height:100%}
+.scene{align-self:stretch;min-height:clamp(380px,38vw,620px);background:var(--sun);clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%);margin-left:calc(var(--gut)*-1)}.scene{position:relative}.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 50%}
 .spot-copy,.game-copy,.skills-copy,.access-copy{display:grid;gap:clamp(16px,1.6vw,24px);justify-items:start;align-content:center}
 
 /* Timbuktu Bridge */

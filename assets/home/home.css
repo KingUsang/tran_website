@@ -87,6 +87,13 @@ h1 .ch{display:inline;font-weight:700}
 .mods li{background:var(--pale);padding:clamp(16px,1.6vw,26px);display:grid;gap:14px;align-content:space-between;font-weight:700;line-height:1.25;min-height:136px}
 .mods svg{width:44px;height:44px;fill:none;stroke:var(--forest);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 
+/* films with one play button */
+.film{margin:0}.film video{width:100%;height:auto;border-radius:28px;background:var(--ink)}.film figcaption{margin-top:12px;font-size:1rem}
+.screen{position:relative;display:flow-root}.screen video{display:block}
+.play{position:absolute;right:14px;bottom:14px;width:64px;height:64px;padding:0;border:0;border-radius:50%;background:var(--leaf);cursor:pointer;transition:transform .2s}
+.play::before{content:"";position:absolute;inset:32% 28% 32% 36%;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.play:hover{transform:scale(1.1)}.play[hidden]{display:none}
+
 /* footer */
 .foot{background:var(--ink);color:var(--mint);padding:clamp(72px,8vw,130px) var(--gut) 68px}
 .news{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}

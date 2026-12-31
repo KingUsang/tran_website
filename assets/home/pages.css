@@ -83,7 +83,7 @@
 .btn[disabled]{opacity:.6}
 
 /* ---------- Tap Tap Town */
-.t-hero{background:#24104F;color:var(--cream);padding:0 0 clamp(40px,5vw,84px)}.t-hero>img{display:block;width:100%;height:auto;aspect-ratio:2.1;object-fit:cover;object-position:50% 25%}.t-head{padding:clamp(30px,3.6vw,60px) var(--gut) 0}
+.t-hero{background:#24104F;color:var(--cream);padding:0 0 clamp(40px,5vw,84px)}.t-hero>video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.t-head{padding:clamp(30px,3.6vw,60px) var(--gut) 0}
 .t-hero :focus-visible{outline-color:var(--cream)}
 .t-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(18px,1.9vw,30px)}
 .t-head h1{display:grid;gap:.16em;font-size:clamp(3rem,7.4vw,8.4rem);line-height:.95;color:var(--sun)}.t-head h1>span+span{font-size:.5em;line-height:1.05;color:var(--cream)}
@@ -130,7 +130,7 @@
  .voices{display:block;padding-inline:0}.voices h2{padding-inline:var(--gut)}.reel{overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--gut);padding:28px var(--gut) 20px;scrollbar-color:var(--leaf) transparent}.reel .film{width:min(66vw,300px);scroll-snap-align:start}
  .ask-side{position:static}
  .tray{grid-template-columns:1fr 1fr;border-radius:44px;padding:26px 16px 36px;margin-inline:calc(var(--gut)*-.5)}.cup b{font-size:1.2rem;overflow-wrap:break-word}
- .ts-phone{min-height:540px}.facts .btn{align-self:flex-start}.t-hero>img{aspect-ratio:1376/768}.tapstop{background:var(--floor)}.ts-copy{margin:calc(var(--sec)*-1) calc(var(--gut)*-1) 0;padding:var(--sec) var(--gut) 0;background:linear-gradient(var(--sky) 44%,#E8E3EB 54% 64%,var(--floor) 76%) 0 100%/100% var(--fh) no-repeat var(--sky);--fh:min(125vw,600px);padding-bottom:calc(var(--fh)*.93)}
+ .ts-phone{min-height:540px}.facts .btn{align-self:flex-start}.tapstop{background:var(--floor)}.ts-copy{margin:calc(var(--sec)*-1) calc(var(--gut)*-1) 0;padding:var(--sec) var(--gut) 0;background:linear-gradient(var(--sky) 44%,#E8E3EB 54% 64%,var(--floor) 76%) 0 100%/100% var(--fh) no-repeat var(--sky);--fh:min(125vw,600px);padding-bottom:calc(var(--fh)*.93)}
 }
 @media(max-width:560px){.form{grid-template-columns:1fr}.i-stat{gap:14px}}
 @media(min-width:821px){.pl-copy{margin-top:calc(var(--sec)*-1)}}

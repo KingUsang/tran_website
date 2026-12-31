@@ -26,7 +26,7 @@ main img,main video{width:100%;object-fit:cover}
 
 /* product name tags: each creation in its own colour */
 .name{font:700 clamp(1.7rem,2.5vw,2.9rem)/1 var(--disp);letter-spacing:-.01em;padding:.42em 1.05em .5em .6em;clip-path:polygon(0 0,100% 0,calc(100% - .5em) 100%,0 100%);border-radius:.25em 0 0 .25em}
-.n-town{background:var(--plum);color:var(--sun)}.n-bridge{background:var(--forest);color:#fff}.n-cytrac{background:var(--sun);color:var(--ink)}
+.n-town{background:var(--plum);color:var(--sun)}.n-bridge{background:var(--forest);color:#fff}.n-cytrac{background:#fff}.n-cytrac img{display:block;height:1em;width:auto}
 
 /* Tap Tap Town */
 .spot{background:var(--pale);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}

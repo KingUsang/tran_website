@@ -96,7 +96,7 @@ h1 .ch{display:inline;font-weight:700}
 /* footer */
 .foot{background:var(--ink);color:var(--mint);padding:clamp(72px,8vw,130px) var(--gut) 68px}
 .news{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
-.news h2{grid-column:1/7;font-size:clamp(2.2rem,4.4vw,4.8rem)}.fields{grid-column:7/13;display:grid;gap:16px}
+.news-copy{grid-column:1/7}.news h2{font-size:clamp(2.2rem,4.4vw,4.8rem)}.news-copy p{margin:18px 0 0;max-width:34em}.fields{grid-column:7/13;display:grid;gap:16px}
 .mail{display:flex;gap:10px;flex-wrap:wrap}
 .mail input{flex:1 1 220px;min-height:56px;border-radius:99px;border:3px solid var(--mint);background:transparent;color:inherit;font:inherit;padding:0 24px}
 fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}legend{padding:0;margin-bottom:4px}
@@ -104,7 +104,7 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}le
 .fields fieldset label,.consent{min-height:40px;display:inline-flex;align-items:center}
 .form-msg:empty{display:none}.form-msg{font-weight:700}#news-msg{color:var(--leaf)}#news-msg.bad{color:var(--sun)}
 .hp{position:absolute;left:-9999px}
-.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1.15fr 1fr auto;gap:var(--gap);margin-top:clamp(56px,6vw,100px);padding-top:clamp(40px,4vw,64px);border-top:2px solid #f4fff833;align-items:start}
+.foot-grid{display:grid;grid-template-columns:minmax(170px,1.3fr) repeat(5,auto);gap:clamp(20px,2.6vw,48px);margin-top:clamp(56px,6vw,100px);padding-top:clamp(40px,4vw,64px);border-top:2px solid #f4fff833;align-items:start}
 .foot-logo{width:min(100%,250px);height:auto;margin:-44px 0 -44px -32px}
 .foot nav{display:grid;justify-items:start}.foot h3{font-size:1.3rem;color:var(--leaf);margin-bottom:10px}
 .foot nav a{text-decoration:none;padding:6px 0}.foot nav a:hover,.legal a:hover{text-decoration:underline}
@@ -135,3 +135,5 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 24px}le
 @media(max-width:334px){.logo img{height:39px}}
 @media(min-width:1021px) and (max-width:1180px){.logo img{height:48px}.top nav{gap:15px;font-size:1rem;white-space:nowrap}}
 .consent input{flex:none}.mail{flex-wrap:nowrap}.mail input{min-width:0;flex:1 1 0}.mail .btn{flex:none}
+.consent{align-items:flex-start}.consent input{margin-top:3px!important}.fields>.btn{justify-content:center;width:100%}.privacy{font-size:1rem;margin:0;color:#CFE3D6}.privacy a{text-decoration:underline;color:var(--leaf)}
+@media(min-width:821px) and (max-width:1240px){.foot-grid nav:nth-of-type(4){max-width:130px}}

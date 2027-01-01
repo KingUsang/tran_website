@@ -59,17 +59,19 @@
 
 <footer class="foot">
   <form class="news" id="news" data-form="Thank you. You are on the list." novalidate>
-    <h2>Don’t miss what we’re building next</h2>
+    <div class="news-copy"><h2>Don’t miss what we’re building next.</h2><p>Be the first to hear about new releases, educational products, school programmes and exciting developments from TRAN.</p></div>
     <div class="fields">
       <input type="hidden" name="form_type" value="newsletter"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label for="news-email">Your email address</label>
-      <div class="mail"><input id="news-email" type="email" name="email" autocomplete="email" required aria-describedby="news-msg" data-err="Add an email address like name@example.com."><button class="btn leaf" type="submit">Join</button></div>
-      <fieldset><legend>Tell me about</legend>
+      <div class="mail"><input id="news-email" type="email" name="email" autocomplete="email" required aria-describedby="news-msg" data-err="Add an email address like name@example.com."></div>
+      <fieldset><legend>I’m interested in updates about:</legend>
         <label><input id="n1" type="checkbox" name="interest" value="Tap Tap Town"> Tap Tap Town</label>
         <label><input id="n2" type="checkbox" name="interest" value="CYTRAC"> CYTRAC</label>
         <label><input id="n3" type="checkbox" name="interest" value="Timbuktu Bridge"> Timbuktu Bridge</label>
       </fieldset>
-      <label class="consent"><input id="n4" type="checkbox" name="consent" value="yes" required data-err="Tick the box to say you agree."> I agree to receive emails from The Root Access Network.</label>
+      <label class="consent"><input id="n4" type="checkbox" name="consent" value="yes" required data-err="Tick the box to say you agree."> <span>I agree to receive marketing emails from The Root Access Network. I understand I can unsubscribe at any time.</span></label>
+      <p class="privacy">We use your details to send the updates you’ve selected. Read our <a data-legal="privacy">Privacy Notice</a> to learn how we handle your personal information.</p>
+      <button class="btn leaf" type="submit">Join</button>
       <p id="news-msg" class="form-msg" role="status"></p>
     </div>
   </form>
@@ -79,6 +81,7 @@
     <nav aria-labelledby="f2"><h3 id="f2">Our Creations</h3><a href="../tap-tap-town/">Tap Tap Town</a><a href="https://www.cytracgames.com/" target="_blank" rel="noopener">CYTRAC</a><a href="../timbuktu-bridge/">Timbuktu Bridge</a></nav>
     <nav aria-labelledby="f3"><h3 id="f3">Follow Us</h3><a href="https://www.instagram.com/therootaccessnetwork" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@TheRootAccessNetwork" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/company/the-root-access-network-t-r-a-n" target="_blank" rel="noopener">LinkedIn</a></nav>
     <nav aria-labelledby="f4"><h3 id="f4">Social Impact</h3><a href="https://ubuntubridgeinitiatives.org/" target="_blank" rel="noopener">Ubuntu Bridge Initiative</a></nav>
+    <nav aria-labelledby="f5"><h3 id="f5">Legal</h3><a data-legal="privacy">Privacy Notice</a><a data-legal="cookies">Cookie Policy</a><a data-legal="terms">Terms of Use</a></nav>
   </div>
   <p class="legal"><span>© <span id="year">2026</span> The Root Access Network</span><a href="mailto:info@therootaccessnetwork.com">info@therootaccessnetwork.com</a></p>
 </footer>

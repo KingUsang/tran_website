@@ -1,4 +1,4 @@
-import { $ } from './site.js';
+import { $, still } from './site.js';
 
 /* tap or stop: four messages to talk through together */
 { const M = [
@@ -12,5 +12,6 @@ import { $ } from './site.js';
   const show = () => { const m = M[i]; $('#ts-from').textContent = m.from; $('#ts-msg').textContent = m.text; say.innerHTML = ''; next.hidden = true; [tap, stop].forEach((b) => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); }); };
   const answer = (t) => { const m = M[i], ok = t === m.safe; if (ok) right++; [tap, stop].forEach((b) => { b.disabled = true; }); (t ? tap : stop).setAttribute('aria-pressed', 'true'); const b = document.createElement('b'); b.textContent = ok ? 'Yes, that is right.' : m.safe ? 'This one was safe.' : 'Stop on this one.'; say.replaceChildren(b, i === M.length - 1 ? `${m.why} You got ${right} out of ${M.length}.` : m.why); next.textContent = i === M.length - 1 ? 'Play again' : 'Next message'; next.hidden = false; next.focus({ preventScroll: true }); };
   tap.onclick = () => answer(true); stop.onclick = () => answer(false); next.onclick = () => { i = (i + 1) % M.length; if (!i) right = 0; show(); tap.focus({ preventScroll: true }); };
+  $('#ts-go').onclick = () => { $('.ts-phone').scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' }); (next.hidden ? tap : next).focus({ preventScroll: true }); };
   show();
 }

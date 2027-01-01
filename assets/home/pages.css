@@ -56,7 +56,7 @@
 .outcomes{align-items:center}.o-key{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,3.4vw,60px) clamp(16px,3vw,50px);margin:0}.o-key div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.o-key dd{margin:0}.o-key dt{font-weight:700;margin-top:14px}
 /* the CYTRAC logo on a white tag, so its own colours stay readable on green */
 .cy{display:inline-block;background:#fff;padding:.2em .62em .22em .32em;margin-bottom:.14em;border-radius:.2em 0 0 .2em;clip-path:polygon(0 0,100% 0,calc(100% - .32em) 100%,0 100%);vertical-align:middle}.cy img{display:block;height:.74em;width:auto}
-.voices{background:var(--ink);color:var(--mint)}.voices h2{margin-bottom:clamp(28px,3vw,52px)}
+.voices{background:var(--ink);color:var(--mint)}.voices h2{max-width:none;text-align:center;margin-bottom:clamp(28px,3vw,52px)}
 .reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,36px)}.reel video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
 .reel :focus-visible,.voices :focus-visible{outline-color:var(--mint)}
 .reel figcaption{max-width:20em;font-weight:700}
@@ -160,7 +160,6 @@
 .b-hero{background:var(--deep);color:var(--mint);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,3.4vw,64px);align-items:center;padding-block:clamp(36px,4vw,76px)}
 .b-hero h1{font-size:clamp(2.3rem,4.1vw,4.8rem);line-height:1.02}.b-hero :focus-visible{outline-color:var(--mint)}
 .b-copy{display:grid;gap:clamp(16px,1.6vw,24px);justify-items:start}
-.b-name{display:flex;align-items:center;gap:18px;text-transform:uppercase;font-size:1.05rem}.b-name::before{content:"";width:52px;height:5px;background:var(--leaf)}
 .b-acts{display:flex;flex-wrap:wrap;gap:14px}.b-acts .btn,.b-ask .btn{border-radius:16px}
 .b-date{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:.4em 1.05em;border:3px solid var(--sun);border-radius:16px;color:var(--sun);font-weight:700;line-height:1.2}.b-date .ic{width:26px;height:26px}
 .laptop{padding:0 6%}.laptop::after{content:"";display:block;height:clamp(12px,1.5vw,24px);margin:0 -7%;background:linear-gradient(#C9D6CE,#C9D6CE) 50% 0/18% 35% no-repeat,#E9EFEB;border-radius:3px 3px 18px 18px}
@@ -191,3 +190,6 @@
 .o-copy h2{font-size:clamp(2rem,3.5vw,4rem)}
 .ts-copy .btn{white-space:nowrap}
 @media(min-width:821px) and (max-width:1180px){.ts-pic img{height:84%;left:17%}.ts-copy .btn{padding-inline:1em}}
+.c-num b,.o-key dd{font-variant-numeric:tabular-nums}
+/* the same name tag as on Home */
+.name{justify-self:start;width:fit-content;font:700 clamp(1.5rem,2.1vw,2.5rem)/1 var(--disp);letter-spacing:-.01em;padding:.42em 1.05em .5em .6em;clip-path:polygon(0 0,100% 0,calc(100% - .5em) 100%,0 100%);border-radius:.25em 0 0 .25em}.n-bridge{background:var(--forest);color:#fff}

@@ -101,7 +101,7 @@
 .cast5 ul{list-style:none;margin:clamp(22px,2.4vw,42px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.7vw,30px)}
 .cast5 li{border-radius:22px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .cast5 b{background:var(--c);font:700 clamp(1.15rem,1.9vw,2.2rem)/1 var(--disp);text-align:center;padding:.5em 4px .55em}.k-pixel b{color:#fff}
-.cast5 img{display:block;width:100%;height:auto;aspect-ratio:1/1.02;object-fit:cover;object-position:50% 14%}.k-tapi img{object-position:50% 3%!important}.k-nano img{object-position:50% 50%!important}.k-pixel img,.k-fox img{object-position:50% 30%!important}
+.cast5 img{display:block;width:100%;height:auto;aspect-ratio:1/1.02;object-fit:cover;object-position:50% 14%}.k-tappy img{object-position:50% 3%!important}.k-nano img{object-position:50% 50%!important}.k-pixel img,.k-fox img{object-position:50% 30%!important}
 .cast5 li p{margin:0;padding:clamp(12px,1.3vw,22px) clamp(10px,1.2vw,22px) clamp(16px,1.6vw,26px);text-align:center;font-size:clamp(1rem,1.15vw,1.3rem);line-height:1.38;text-wrap:balance}
 .t-cards{padding-block:0 clamp(28px,3vw,54px);display:grid;gap:clamp(14px,1.5vw,26px)}.t-cards h2{font-size:clamp(1.8rem,2.9vw,3.5rem)}.t-cards p{margin:0}
 /* Tap or Stop: the sky, haze and floor of the fox's picture, carried across the whole card */

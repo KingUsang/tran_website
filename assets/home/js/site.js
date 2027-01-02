@@ -98,18 +98,38 @@ $$('.count').forEach((el) => {
 
 /* forms: all go to the form service the site already uses */
 $$('form[data-form]').forEach((f) => {
-  const m = $('.form-msg', f), b = $('button[type=submit]', f), t0 = Date.now(), say = (t, bad) => { m.textContent = t; m.classList.toggle('bad', !!bad); };
+  const m = $('.form-msg', f), b = $('button[type=submit]', f), label = b.textContent, t0 = Date.now(), area = $('.fields', f) || f, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  /* each mistake is explained right under its own box, and goes away as soon as it is put right */
+  const clear = (x) => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); document.getElementById(x.id + '-err')?.remove(); };
+  const flag = (x) => { clear(x); const e = document.createElement('p'); e.className = 'err'; e.id = x.id + '-err'; e.textContent = x.dataset.err || 'Check this box and try again.'; x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', e.id); const home = x.closest('.f'); home ? home.append(e) : x.closest('.mail, .consent').after(e); };
+  for (const t of ['input', 'change']) f.addEventListener(t, (e) => { if (e.target.hasAttribute('aria-invalid') && e.target.validity.valid) clear(e.target); });
+  const busy = (on) => { b.toggleAttribute('aria-busy', on); b.disabled = on; b.textContent = on ? f.dataset.busy : label; };
+  const thank = (all, already) => {
+    const d = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p'), again = document.createElement('button');
+    const topics = (all.interest || []).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    d.className = 'sent'; d.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path pathLength="1" d="M19 33l9 9 18-20"/></svg>';
+    h.tabIndex = -1; h.textContent = already ? 'You’re already on the list!' : f.dataset.done;
+    p.textContent = already ? `${all.email[0]} is signed up, so there’s nothing else to do.` : f.dataset.note.replace('{email}', all.email[0]).replace('{name}', (all.name || [''])[0].trim()).replace('{topics}', topics ? ' about ' + topics : '');
+    again.type = 'button'; again.className = 'again'; again.textContent = f.dataset.again; again.onclick = () => { d.remove(); area.hidden = false; [...f.elements].find((x) => x.willValidate && x.type !== 'hidden' && x.name !== 'website')?.focus(); };
+    d.append(h, p, again); area.hidden = true; area.after(d); h.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+  };
   f.addEventListener('submit', async (e) => {
-    e.preventDefault(); $$('[aria-invalid]', f).forEach((x) => x.removeAttribute('aria-invalid'));
-    const bad = [...f.elements].find((x) => x.willValidate && !x.validity.valid);
-    if (bad) { bad.setAttribute('aria-invalid', 'true'); say(bad.dataset.err || 'Check this field and try again.', 1); return bad.focus(); }
-    if (f.elements.website?.value || Date.now() - t0 < 2500) return say('That was very quick. Wait a moment and send it again.', 1);
+    e.preventDefault(); if (b.disabled) return; m.textContent = '';
+    const fields = [...f.elements].filter((x) => x.willValidate && x.name !== 'website'), bad = fields.filter((x) => !x.validity.valid);
+    fields.forEach((x) => bad.includes(x) ? flag(x) : clear(x));
+    if (bad.length) return bad[0].focus();
+    if (f.elements.website?.value) return;
     // the service keeps one value per name, so several ticks travel as one line
     const all = {}; for (const [k, v] of new FormData(f)) if (k !== 'website') (all[k] ||= []).push(v);
     const d = new FormData(); for (const k in all) d.append(k, all[k].join(', '));
-    b.disabled = true; say('Sending');
-    try { const r = await (await fetch('https://tran-website-api.tran-backend.workers.dev/submit', { method: 'POST', body: d })).json(); if (!r.success) throw 0; f.reset(); f.dispatchEvent(new Event('sent')); say(f.dataset.form); }
-    catch { say('That did not go through. Try again, or write to info@therootaccessnetwork.com.', 1); } b.disabled = false;
+    busy(true);
+    try {
+      // robots fill a form in an instant: anything that fast is held back a moment, without bothering a real person about it
+      await wait(Math.max(600, 2500 - (Date.now() - t0)));
+      const r = await (await fetch('https://tran-website-api.tran-backend.workers.dev/submit', { method: 'POST', body: d, signal: AbortSignal.timeout(20000) })).json();
+      if (!r.success) throw 0;
+      f.reset(); f.dispatchEvent(new Event('sent')); busy(false); thank(all, /already/i.test(r.message || ''));
+    } catch { busy(false); m.innerHTML = '<b>That didn’t go through.</b> Nothing you typed is lost. Press the button to try again, or write to <a href="mailto:info@therootaccessnetwork.com">info@therootaccessnetwork.com</a>.'; }
   });
 });
 

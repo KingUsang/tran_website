@@ -42,7 +42,7 @@
 
 <section class="ask" id="enquiry">
   <div class="ask-side"><h2>Tell us what you have in mind.</h2><p>Your message goes to the TRAN team’s inbox. You can also write to <a href="mailto:info@therootaccessnetwork.com">info@therootaccessnetwork.com</a>.</p></div>
-  <form class="form" data-form="Thank you. Your enquiry has reached the TRAN team." novalidate>
+  <form class="form" data-form data-busy="Sending" data-done="Message sent!" data-note="Thank you, {name}. Your enquiry is with the TRAN team. Any reply will come to {email}." data-again="Send another enquiry" novalidate>
     <input type="hidden" name="form_type" value="contact"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="f"><label for="q-reason">Reason for contact</label><select id="q-reason" name="subject" required data-err="Choose a reason so it reaches the right person."><option value="">Choose a reason</option><option>Schools / Timbuktu Bridge</option><option>CYTRAC sales and school sessions</option><option>Tap Tap Town content distribution</option><option>Merchandise / licensing</option><option>Corporate partnerships / investment</option><option>General / parent enquiry</option></select></div>
     <div class="f"><label for="q-product">Product of interest</label><select id="q-product" name="product_of_interest"><option value="Not specified">Not sure yet</option><option>Tap Tap Town</option><option>CYTRAC</option><option>Timbuktu Bridge</option></select></div>
@@ -58,7 +58,7 @@
 </main>
 
 <footer class="foot">
-  <form class="news" id="news" data-form="Thank you. You are on the list." novalidate>
+  <form class="news" id="news" data-form data-busy="Joining" data-done="You’re on the list!" data-note="We’ll send updates{topics} to {email}." data-again="Add another email" novalidate>
     <div class="news-copy"><h2>Don’t miss what we’re building next.</h2><p>Be the first to hear about new releases, educational products, school programmes and exciting developments from TRAN.</p></div>
     <div class="fields">
       <input type="hidden" name="form_type" value="newsletter"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>

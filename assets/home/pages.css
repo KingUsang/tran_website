@@ -80,8 +80,8 @@
 .f input,.f select,.f textarea{width:100%;font:inherit;color:inherit;background:#fff;border:3px solid var(--ink);border-radius:18px;min-height:58px;padding:10px 18px}
 .f textarea{resize:vertical;line-height:1.5}.f [aria-invalid]{border-color:#C8232C}
 .form .consent{display:flex;gap:12px;align-items:flex-start}.form .consent input{flex:none;width:26px;height:26px;margin:2px 0 0;accent-color:var(--forest)}
-.send{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}.form-msg.bad{color:#B01722}#news-msg.bad{color:var(--sun)}
-.btn[disabled]{opacity:.6}
+.send{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.btn[disabled]:not([aria-busy]){opacity:.6}
 
 /* ---------- Tap Tap Town */
 

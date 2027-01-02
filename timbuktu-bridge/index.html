@@ -65,7 +65,7 @@
 
 <section class="ask b-ask" id="register">
   <div class="ask-side"><h2>Register School Interest</h2><p>Tell us about your school and students. This is an expression of interest, and it goes to the TRAN team.</p></div>
-  <form class="form" data-form="Thank you. Your school’s interest has reached the TRAN team." novalidate>
+  <form class="form" data-form data-busy="Sending" data-done="Interest registered!" data-note="Thank you, {name}. The team will review it and contact selected schools with further information. Any reply will come to {email}." data-again="Register another school" novalidate>
     <input type="hidden" name="form_type" value="contact"><input type="hidden" name="subject" value="Schools / Timbuktu Bridge"><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="f "><label for="q-name">Contact name</label><input id="q-name" name="name" type="text" required autocomplete="name" minlength="2" maxlength="80" data-err="Add your name."></div>
     <div class="f "><label for="q-email">Work email</label><input id="q-email" name="email" type="email" required autocomplete="email" maxlength="254" data-err="Add an email address we can reply to, like name@school.org."></div>
